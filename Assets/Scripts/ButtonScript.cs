@@ -33,7 +33,7 @@ public class ButtonScript : MonoBehaviour
                 gameObject.SetActive(false);
                 phaseProgressTracker.CounterUp();
 
-                if (phaseProgressTracker.counter == phaseProgressTracker.buttonCount)
+                if (phaseProgressTracker.counter == phaseProgressTracker.buttonsNeeded)
                 {
                     nextPhase.SetActive(true);
                     phaseProgressTracker.CounterReset();

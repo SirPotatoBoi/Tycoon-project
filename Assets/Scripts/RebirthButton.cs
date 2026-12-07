@@ -29,6 +29,7 @@ public class RebirthButton : MonoBehaviour
             {
                 gameObject.SetActive(false);
                 Rebirth();
+                ClearCubes();
             }
         }
     }
@@ -49,6 +50,14 @@ public class RebirthButton : MonoBehaviour
 
         wallet.addRebirth();
         wallet.SetMoney(0);
+    }
+
+    private void ClearCubes()
+    {
+        CubeValue[] cubes = FindObjectsByType<CubeValue>();
+
+        foreach (var item in cubes)
+        { Destroy(item.gameObject); }
     }
 
     private void Awake()
