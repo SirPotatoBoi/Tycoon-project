@@ -14,7 +14,6 @@ public class RebirthButton : MonoBehaviour
     public GameObject[] droppers;
     public GameObject[] buttons;
     public GameObject[] phases;
-    public GameObject startingButton;
 
     [Header("Misc")]
     public Material[] materials; // index 0 = red/locked, index 1 = purple/canBuy
@@ -28,8 +27,8 @@ public class RebirthButton : MonoBehaviour
         {
             if (canBuy)
             {
-                Rebirth();
                 gameObject.SetActive(false);
+                Rebirth();
             }
         }
     }
@@ -45,7 +44,8 @@ public class RebirthButton : MonoBehaviour
         foreach(var item in phases)
         {  item.SetActive(false); }
 
-        startingButton.SetActive(true);
+        foreach(var item in buttons)
+        {  item.SetActive(true); }
 
         wallet.addRebirth();
         wallet.SetMoney(0);

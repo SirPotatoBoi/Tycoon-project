@@ -71,6 +71,6 @@ public class UIManager : MonoBehaviour
     public void UpdateTrackers()
     {
         moneyTrackertext.text = $"${wallet.money}";
-        rebirthTrackerText.text = $"Rebirth {wallet.rebirthLevel}";
+        rebirthTrackerText.text = $"Rebirth {wallet.rebirthLevel}\n Current boost: x{wallet.rebirthLevel+1}";
     }
 }

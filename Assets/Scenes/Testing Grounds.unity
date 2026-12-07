@@ -4836,6 +4836,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1434255651 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+  m_PrefabInstance: {fileID: 595152915}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1453038947
 Mesh:
   m_ObjectHideFlags: 0
@@ -5074,12 +5079,28 @@ PrefabInstance:
       objectReference: {fileID: 653957458}
     - target: {fileID: 2470373789226484471, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: m_VersionIndex
-      value: 264
+      value: 276
       objectReference: {fileID: 0}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: rebirthButton
+      value: 
+      objectReference: {fileID: 1829899739}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: startingButton
+      value: 
+      objectReference: {fileID: 1434255651}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: phases.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: buttons.Array.size
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: 'phases.Array.data[0]'
       value: 
@@ -5088,6 +5109,26 @@ PrefabInstance:
       propertyPath: 'phases.Array.data[1]'
       value: 
       objectReference: {fileID: 166831294}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: 'phases.Array.data[2]'
+      value: 
+      objectReference: {fileID: 53457777}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: 'buttons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1434255651}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: 'buttons.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1872147647}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: 'buttons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1715178660}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: 'buttons.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1829899739}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: 'droppers.Array.data[0]'
       value: 
@@ -6179,6 +6220,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1715178660 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+  m_PrefabInstance: {fileID: 758816192}
+  m_PrefabAsset: {fileID: 0}
 --- !u!20 &1771361299 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 4605733390570688888, guid: 9ac3b4d0b53fd94468a57e36396a94b3, type: 3}
@@ -6318,6 +6364,11 @@ GameObject:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 1807204363}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1829899739 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5603097337613989364, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+  m_PrefabInstance: {fileID: 1512853782}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1836733670
 PrefabInstance:
@@ -6469,6 +6520,11 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2198960275596961296, guid: e9d282d0f9b7bb9458550c4f2f8a8d4c, type: 3}
   m_PrefabInstance: {fileID: 356906660}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1872147647 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+  m_PrefabInstance: {fileID: 146796895}
   m_PrefabAsset: {fileID: 0}
 --- !u!43 &1875788570
 Mesh:

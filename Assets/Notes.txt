@@ -1,3 +1,6 @@
+these arent being updated in a very orderly fashion, so if they seem like im repeating things or just jotting down thoughs its mainly cuz thats pretty much what im doing
+jotting down thoughts, extra ideas, or what ive just got done
+
 Dec 05
 Worked on basic blockout prefabs for the dropper, seller, cube, button and conveyor and bare bones scripts for the playerWallet to keep track of money
 Time worked: roughly 1hr
@@ -15,4 +18,5 @@ Tweaked some of the prefabs to get them looking a little nicer, made a few more 
 Plan on wanting to make the conveyor direction a little more obvious for building, and also making them buyable with buttons
 For now the only things that are buyable with buttons are the droppers themselves and the upgraders
 I also wanna eventually add some base building once the core tycoon itself is done
+Got a basic version of the rebirth system working, it adds a +1x modifier per rebirth (Rebirth 0 = x1, Rebirth 1 = x2)
 Time Worked: roughly 3hrs

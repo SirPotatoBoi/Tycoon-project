@@ -37,7 +37,7 @@ public class ButtonScript : MonoBehaviour
                 {
                     nextPhase.SetActive(true);
                     phaseProgressTracker.CounterReset();
-                    Debug.Log($"{nextPhase.name} started.");
+                    Debug.Log($"COUNTER: {phaseProgressTracker.counter}");
                 }
             }
             else
@@ -63,9 +63,9 @@ public class ButtonScript : MonoBehaviour
 
         if (objectText != null)
         {
-            string label = !string.IsNullOrWhiteSpace(machine.name)
-                ? machine.name
-                : (machine != null ? machine.name : "Item");
+            string label = (machine != null && !string.IsNullOrWhiteSpace(machine.name))
+                    ? machine.name
+                    : "Item";
             objectText.text = label;
         }
     }
