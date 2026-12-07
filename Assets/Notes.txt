@@ -7,3 +7,12 @@ Got the dropper and seller working, aswell as a very basic economy, the dropper 
 Mostly did alot of scripting today, got a basic version of a tycoon working
 Buttons work perfectly as intended
 Time worked: 4hrs
+
+Dec 07
+Mainly did a lot of building the tycoon itself, got a simple phase sysetm working, buy all the buttons from phase 1 to unlock phase 2, then phase 3, so on so fourth
+Got a basic version of the upgrader going, i wanna tweak the values tho, for now its simply just applying a multiplier of (UpgraderLevel * 2) which can get broken once you get to much higher value items
+Tweaked some of the prefabs to get them looking a little nicer, made a few more materials
+Plan on wanting to make the conveyor direction a little more obvious for building, and also making them buyable with buttons
+For now the only things that are buyable with buttons are the droppers themselves and the upgraders
+I also wanna eventually add some base building once the core tycoon itself is done
+Time Worked: roughly 3hrs
