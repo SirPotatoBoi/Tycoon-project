@@ -1,8 +1,19 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerWallet : MonoBehaviour
 {
-    public int money { get; private set; }
+    public long money { get; private set; }
+    public int counter = 0;
+    public bool hasInfMoney = false;
+
+    private void Update()
+    {
+        if (hasInfMoney)
+        {
+            money = 99999999999999999;
+        }
+    }
 
     public void AddMoney(int amount)
     { money += amount; }
