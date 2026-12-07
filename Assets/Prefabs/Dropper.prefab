@@ -1512,6 +1512,7 @@ MonoBehaviour:
   dropperLevel: 1
   cube: {fileID: 7042513007311490424, guid: 2de5ad997b35f0e4f863a731f9ef71bd, type: 3}
   cubeSpawnPoint: {fileID: 5343245422763609215}
+  dropInterval: 2
 --- !u!1 &5629699938340531373
 GameObject:
   m_ObjectHideFlags: 0

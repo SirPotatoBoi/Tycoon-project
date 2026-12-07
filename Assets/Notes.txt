@@ -1,0 +1,9 @@
+Dec 05
+Worked on basic blockout prefabs for the dropper, seller, cube, button and conveyor and bare bones scripts for the playerWallet to keep track of money
+Time worked: roughly 1hr
+
+Dec 06
+Got the dropper and seller working, aswell as a very basic economy, the dropper sets the value of the cube to DropperLevel * 5, (ei. lvl1 * 5 = $5, lvl2 * 5 = $10) got a rough version of the button to work, aswell as a rough version of the conveyors
+Mostly did alot of scripting today, got a basic version of a tycoon working
+Buttons work perfectly as intended
+Time worked: 4hrs

@@ -20,6 +20,7 @@ public class ButtonScript : MonoBehaviour
             if (canBuy)
             {
                 machine.SetActive(true);
+                wallet.RemoveMoney(cost);
                 Destroy(gameObject);
             }
             else
