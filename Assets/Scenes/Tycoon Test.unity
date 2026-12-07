@@ -1704,15 +1704,19 @@ PrefabInstance:
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: 'phases.Array.data[0]'
       value: 
-      objectReference: {fileID: 276715097}
+      objectReference: {fileID: 221473550}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: 'phases.Array.data[1]'
       value: 
-      objectReference: {fileID: 221473550}
+      objectReference: {fileID: 430443405}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: 'phases.Array.data[2]'
       value: 
-      objectReference: {fileID: 430443405}
+      objectReference: {fileID: 149643953}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: 'phases.Array.data[3]'
+      value: 
+      objectReference: {fileID: 149643953}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: upgraders.Array.size
       value: 3
@@ -2517,7 +2521,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b48e880249c4443b90fc60989a008d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseButtonCounter
-  buttonCount: 1
+  buttonsNeeded: 7
 --- !u!43 &154432058
 Mesh:
   m_ObjectHideFlags: 0
@@ -3332,7 +3336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b48e880249c4443b90fc60989a008d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseButtonCounter
-  buttonCount: 7
+  buttonsNeeded: 7
 --- !u!43 &221988680
 Mesh:
   m_ObjectHideFlags: 0
@@ -6792,7 +6796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b48e880249c4443b90fc60989a008d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseButtonCounter
-  buttonCount: 7
+  buttonsNeeded: 7
 --- !u!1 &460344989 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 771109453641613071, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}

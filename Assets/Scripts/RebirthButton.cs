@@ -28,8 +28,8 @@ public class RebirthButton : MonoBehaviour
             if (canBuy)
             {
                 gameObject.SetActive(false);
-                Rebirth();
                 ClearCubes();
+                Rebirth();
             }
         }
     }

@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b48e880249c4443b90fc60989a008d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseButtonCounter
-  buttonCount: 1
+  buttonsNeeded: 1
 --- !u!43 &115240760
 Mesh:
   m_ObjectHideFlags: 0
@@ -641,6 +641,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2881304509937482155, guid: 0995c2b587fac41408180428836b4a78, type: 3}
       propertyPath: buttonCount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2881304509937482155, guid: 0995c2b587fac41408180428836b4a78, type: 3}
+      propertyPath: buttonsNeeded
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6117859576150473791, guid: 0995c2b587fac41408180428836b4a78, type: 3}
@@ -6825,6 +6829,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2881304509937482155, guid: 0995c2b587fac41408180428836b4a78, type: 3}
       propertyPath: buttonCount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2881304509937482155, guid: 0995c2b587fac41408180428836b4a78, type: 3}
+      propertyPath: buttonsNeeded
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6117859576150473791, guid: 0995c2b587fac41408180428836b4a78, type: 3}
