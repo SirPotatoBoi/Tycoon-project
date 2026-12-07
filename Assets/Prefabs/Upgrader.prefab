@@ -9,8 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8777344644505707687}
+  - component: {fileID: 3176546560234700064}
+  - component: {fileID: 4808418388020689415}
   m_Layer: 0
-  m_Name: Upgrader test
+  m_Name: Upgrader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34,6 +36,41 @@ Transform:
   - {fileID: 6297920793055801681}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &3176546560234700064
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771109453641613071}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.31562454, y: 1.2517605, z: 2.2865276}
+  m_Center: {x: -0.0007522106, y: 1.1258804, z: -0.020763159}
+--- !u!114 &4808418388020689415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771109453641613071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba017878ddc0b6341b8967d658169f12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgraderScript
+  upgraderLevel: 1
+  valueText: {fileID: 5679462792578984610}
 --- !u!1 &3488631339995767357
 GameObject:
   m_ObjectHideFlags: 0
@@ -645,7 +682,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 127
+  m_VersionIndex: 136
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -714,7 +751,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3488631339995767357}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 056b6e87980e65a49b78b751832b5d65, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1058,8 +1095,6 @@ GameObject:
   - component: {fileID: 1714306381310633076}
   - component: {fileID: 4043440595681467387}
   - component: {fileID: 3744315890035486328}
-  - component: {fileID: 7626940488169977909}
-  - component: {fileID: 8703067215617145163}
   m_Layer: 0
   m_Name: Upgrade zone
   m_TagString: Untagged
@@ -1294,7 +1329,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 177
+  m_VersionIndex: 186
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1381,39 +1416,3 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7729905790645708012}
   m_Mesh: {fileID: 0}
---- !u!64 &7626940488169977909
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7729905790645708012}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
---- !u!114 &8703067215617145163
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7729905790645708012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba017878ddc0b6341b8967d658169f12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgraderScript
-  upgraderLevel: 1
-  valueText: {fileID: 5679462792578984610}

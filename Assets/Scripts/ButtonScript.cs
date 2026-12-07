@@ -11,7 +11,8 @@ public class ButtonScript : MonoBehaviour
     public PlayerWallet wallet;
 
     [Header("Next Phase")]
-    public GameObject selectedPhase;
+    public GameObject nextPhase;
+    public PhaseButtonCounter phaseProgressTracker;
 
     [Header("Misc")]
     public Material[] materials; // index 0 = red/locked, index 1 = green/canBuy
@@ -30,12 +31,13 @@ public class ButtonScript : MonoBehaviour
                 machine.SetActive(true);
                 wallet.RemoveMoney(cost);
                 Destroy(gameObject);
-                wallet.counter++;
+                phaseProgressTracker.CounterUp();
 
-                if (wallet.counter == 6)
+                if (phaseProgressTracker.counter == phaseProgressTracker.buttonCount)
                 {
-                    selectedPhase.SetActive(true);
-                    wallet.counter = 0;
+                    nextPhase.SetActive(true);
+                    phaseProgressTracker.CounterReset();
+                    Debug.Log($"{nextPhase.name} started.");
                 }
             }
             else

@@ -4,7 +4,6 @@ using UnityEngine;
 public class PlayerWallet : MonoBehaviour
 {
     public long money { get; private set; }
-    public int counter = 0;
     public bool hasInfMoney = false;
 
     private void Update()
