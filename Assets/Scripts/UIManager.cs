@@ -13,6 +13,7 @@ public class UIManager : MonoBehaviour
 
     [Header("HUD Elements")]
     public TextMeshProUGUI moneyTrackertext;
+    public TextMeshProUGUI rebirthTrackerText;
 
     [Header("Keybinds")]
     public Key pauseButton = Key.Escape;
@@ -40,7 +41,7 @@ public class UIManager : MonoBehaviour
             else
                 Resume();
         }
-        UpdateMoneyTracker();
+        UpdateTrackers();
     }
 
     void Pause()
@@ -67,6 +68,9 @@ public class UIManager : MonoBehaviour
     public void Quit()
     { Application.Quit(); }
 
-    public void UpdateMoneyTracker()
-    { moneyTrackertext.text = $"${wallet.money}"; }
+    public void UpdateTrackers()
+    {
+        moneyTrackertext.text = $"${wallet.money}";
+        rebirthTrackerText.text = $"Rebirth {wallet.rebirthLevel}";
+    }
 }

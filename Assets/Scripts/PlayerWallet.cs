@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerWallet : MonoBehaviour
 {
     public long money { get; private set; }
+    public int rebirthLevel { get; private set; }
     public bool hasInfMoney = false;
 
     private void Update()
@@ -19,4 +20,10 @@ public class PlayerWallet : MonoBehaviour
 
     public void RemoveMoney(int amount)
     { money -= amount; }
+
+    public void SetMoney(int amount)
+    { money  = amount; }
+
+    public void addRebirth()
+    {  rebirthLevel++; }
 }

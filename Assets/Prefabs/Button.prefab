@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 2184775634077800792}
   - component: {fileID: 2598885463638962670}
   m_Layer: 3
-  m_Name: ButtonTest
+  m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11096,10 +11096,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   machine: {fileID: 0}
   cost: 30
+  wallet: {fileID: 0}
+  nextPhase: {fileID: 0}
+  phaseProgressTracker: {fileID: 0}
   materials:
   - {fileID: 2100000, guid: 5709527999c765b49897dd8aa7845b24, type: 2}
   - {fileID: 2100000, guid: f0a69e40cd64370459953c6f79c471c1, type: 2}
-  wallet: {fileID: 0}
 --- !u!64 &2598885463638962670
 MeshCollider:
   m_ObjectHideFlags: 0

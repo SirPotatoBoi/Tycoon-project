@@ -1,0 +1,65 @@
+using TMPro;
+using UnityEngine;
+
+public class RebirthButton : MonoBehaviour
+{
+    [Header("Rebirth Info")]
+    public int cost;
+
+    [Header("Refferences")]
+    public PlayerWallet wallet;
+
+    [Header("Rebirth stuff")]
+    public GameObject[] upgraders;
+    public GameObject[] droppers;
+    public GameObject[] buttons;
+    public GameObject[] phases;
+    public GameObject startingButton;
+
+    [Header("Misc")]
+    public Material[] materials; // index 0 = red/locked, index 1 = purple/canBuy
+
+    private bool canBuy = false;
+    private MeshRenderer targetRenderer;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            if (canBuy)
+            {
+                Rebirth();
+                gameObject.SetActive(false);
+            }
+        }
+    }
+
+    private void Rebirth()
+    {
+        foreach (var item in upgraders)
+        { item.SetActive(false); }
+
+        foreach (var item in droppers)
+        { item.SetActive(false); }
+
+        foreach(var item in phases)
+        {  item.SetActive(false); }
+
+        startingButton.SetActive(true);
+
+        wallet.addRebirth();
+        wallet.SetMoney(0);
+    }
+
+    private void Awake()
+    { targetRenderer = GetComponentInChildren<MeshRenderer>(); }
+
+    private void Update()
+    {
+        if (targetRenderer == null || materials == null || materials.Length < 2)
+            return;
+
+        canBuy = (wallet.money >= cost);
+        targetRenderer.material = canBuy ? materials[1] : materials[0];
+    }
+}

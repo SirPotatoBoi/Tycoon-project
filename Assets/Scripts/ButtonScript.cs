@@ -30,7 +30,7 @@ public class ButtonScript : MonoBehaviour
             {
                 machine.SetActive(true);
                 wallet.RemoveMoney(cost);
-                Destroy(gameObject);
+                gameObject.SetActive(false);
                 phaseProgressTracker.CounterUp();
 
                 if (phaseProgressTracker.counter == phaseProgressTracker.buttonCount)
@@ -78,6 +78,4 @@ public class ButtonScript : MonoBehaviour
         canBuy = (wallet.money >= cost);
         targetRenderer.material = canBuy ? materials[1] : materials[0];
     }
-
-
 }
