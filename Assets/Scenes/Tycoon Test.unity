@@ -652,9 +652,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 460344989}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -673,7 +681,7 @@ PrefabInstance:
       objectReference: {fileID: 2957218}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -2521,6 +2529,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b48e880249c4443b90fc60989a008d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseButtonCounter
+  phaseNumber: 3
   buttonsNeeded: 7
 --- !u!43 &154432058
 Mesh:
@@ -3299,7 +3308,7 @@ GameObject:
   - component: {fileID: 221473551}
   - component: {fileID: 221473552}
   m_Layer: 0
-  m_Name: Phase 2
+  m_Name: Phase 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3336,6 +3345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b48e880249c4443b90fc60989a008d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseButtonCounter
+  phaseNumber: 1
   buttonsNeeded: 7
 --- !u!43 &221988680
 Mesh:
@@ -4451,7 +4461,7 @@ GameObject:
   m_Component:
   - component: {fileID: 276715098}
   m_Layer: 0
-  m_Name: Phase 1
+  m_Name: Phase 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5588,9 +5598,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 491955366}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -5609,7 +5627,7 @@ PrefabInstance:
       objectReference: {fileID: 1720634075}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 258
+      value: 264
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -6759,7 +6777,7 @@ GameObject:
   - component: {fileID: 430443406}
   - component: {fileID: 430443407}
   m_Layer: 0
-  m_Name: Phase 3
+  m_Name: Phase 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6796,6 +6814,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b48e880249c4443b90fc60989a008d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseButtonCounter
+  phaseNumber: 2
   buttonsNeeded: 7
 --- !u!1 &460344989 stripped
 GameObject:
@@ -7422,9 +7441,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1881678706}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 149643953}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: phaseProgressTracker
       value: 
@@ -7439,7 +7466,7 @@ PrefabInstance:
       objectReference: {fileID: 1734083474}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -9473,9 +9500,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2098390021}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 149643953}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: phaseProgressTracker
       value: 
@@ -9490,7 +9525,7 @@ PrefabInstance:
       objectReference: {fileID: 844442098}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -9750,9 +9785,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 300944304}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -9771,7 +9814,7 @@ PrefabInstance:
       objectReference: {fileID: 1854346595}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 258
+      value: 264
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -11110,9 +11153,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 751258454}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -11131,7 +11182,7 @@ PrefabInstance:
       objectReference: {fileID: 828889243}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -12634,9 +12685,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 326847017}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 149643953}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: phaseProgressTracker
       value: 
@@ -12651,7 +12710,7 @@ PrefabInstance:
       objectReference: {fileID: 548576049}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -13993,9 +14052,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1296239022}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -14014,7 +14081,7 @@ PrefabInstance:
       objectReference: {fileID: 2061065548}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -15814,9 +15881,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 869933042}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 149643953}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: phaseProgressTracker
       value: 
@@ -15831,7 +15906,7 @@ PrefabInstance:
       objectReference: {fileID: 1550334445}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 258
+      value: 264
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -17891,9 +17966,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1496322074}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 149643953}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -17912,7 +17995,7 @@ PrefabInstance:
       objectReference: {fileID: 1750945366}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 264
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -18262,9 +18345,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1009180734}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 221473550}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -18283,7 +18374,7 @@ PrefabInstance:
       objectReference: {fileID: 1830090137}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 279
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -18634,9 +18725,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1492736557}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 221473550}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -18655,7 +18754,7 @@ PrefabInstance:
       objectReference: {fileID: 270082939}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 264
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -19527,9 +19626,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 37189417}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 221473550}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -19548,7 +19655,7 @@ PrefabInstance:
       objectReference: {fileID: 358704179}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -20444,9 +20551,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1692099275}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 221473550}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -20465,7 +20580,7 @@ PrefabInstance:
       objectReference: {fileID: 969064419}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 264
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -23539,9 +23654,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1296636381}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -23560,7 +23683,7 @@ PrefabInstance:
       objectReference: {fileID: 185764815}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 258
+      value: 264
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -24034,9 +24157,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 287355056}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 221473550}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -24055,7 +24186,7 @@ PrefabInstance:
       objectReference: {fileID: 736111389}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -24814,9 +24945,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 976656548}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -24835,7 +24974,7 @@ PrefabInstance:
       objectReference: {fileID: 1626215637}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 261
+      value: 267
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -28398,13 +28537,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1389322752}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 221473550}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
       objectReference: {fileID: 221473550}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: isStarterButton
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: phaseProgressTracker
       value: 
@@ -28419,7 +28570,7 @@ PrefabInstance:
       objectReference: {fileID: 627633764}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 264
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -31613,9 +31764,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1032766015}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 149643953}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: phaseProgressTracker
       value: 
@@ -31630,7 +31789,7 @@ PrefabInstance:
       objectReference: {fileID: 753102150}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 258
+      value: 264
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -31711,9 +31870,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1079009631}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 149643953}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: phaseProgressTracker
       value: 
@@ -31728,7 +31895,7 @@ PrefabInstance:
       objectReference: {fileID: 1436769512}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 258
+      value: 264
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -32782,9 +32949,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1632534621}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: baseCost
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 221473550}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: machineLevel
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: selectedPhase
       value: 
@@ -32803,7 +32978,7 @@ PrefabInstance:
       objectReference: {fileID: 1484447635}
     - target: {fileID: 4719382486106418189, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_VersionIndex
-      value: 270
+      value: 276
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
@@ -33471,7 +33646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f74f84028ca0f6a419354e36886ea237, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWallet
-  hasInfMoney: 0
+  hasInfMoney: 1
 --- !u!4 &2037296333
 Transform:
   m_ObjectHideFlags: 0
