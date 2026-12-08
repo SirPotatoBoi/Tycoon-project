@@ -33646,7 +33646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f74f84028ca0f6a419354e36886ea237, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWallet
-  hasInfMoney: 1
+  hasInfMoney: 0
 --- !u!4 &2037296333
 Transform:
   m_ObjectHideFlags: 0
