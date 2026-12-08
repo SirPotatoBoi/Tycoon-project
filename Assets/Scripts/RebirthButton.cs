@@ -50,6 +50,7 @@ public class RebirthButton : MonoBehaviour
 
         wallet.addRebirth();
         wallet.SetMoney(0);
+        wallet.ResetButtons();
     }
 
     private void ClearCubes()

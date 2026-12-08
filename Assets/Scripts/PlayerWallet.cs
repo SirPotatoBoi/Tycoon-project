@@ -7,13 +7,20 @@ public class PlayerWallet : MonoBehaviour
     public int rebirthLevel { get; private set; }
     public bool hasInfMoney = false;
 
+    public int buttonsBought { get; private set; }
+
     private void Update()
     {
         if (hasInfMoney)
         {
-            money = 99999999999999999;
+            money = 999999;
         }
     }
+
+    public void ButtonBought()
+    { buttonsBought++; }
+    public void ResetButtons()
+    {  buttonsBought = 0; }
 
     public void AddMoney(int amount)
     { money += amount; }
