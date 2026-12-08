@@ -19,4 +19,20 @@ Plan on wanting to make the conveyor direction a little more obvious for buildin
 For now the only things that are buyable with buttons are the droppers themselves and the upgraders
 I also wanna eventually add some base building once the core tycoon itself is done
 Got a basic version of the rebirth system working, it adds a +1x modifier per rebirth (Rebirth 0 = x1, Rebirth 1 = x2)
-Time Worked: roughly 3hrs
+Finished the gameplay loop, v1.0 is officially ready, balancing will be next
+Time Worked: roughly 5hrs? i kinda lost track
+
+Dec 08
+Began working on the balancing of the button, ill probably just try to make it mainly math based instead of manually setting each price
+First working version: (baseCost * (wallet.buttonsBought + 1)) * phaseProgressTracker.phaseNumber * (((wallet.rebirthLevel + 1) / 2) == 0? 1 : ((wallet.rebirthLevel + 1) / 2))
+I wanna adjust it so that the level of the machines multiply the cost aswell, because machines in the same phase cost the same even though they give different amounts (ei. lvl 1/2 cost the same, lvl 3/4 cost the same and lvl 5/6 cost the same)
+
+int boughtMult = Mathf.Max(0, wallet.buttonsBought) + 1;
+        int phaseMult = Mathf.Max(1, phaseProgressTracker.phaseNumber);
+        int machineLevelMult = (Mathf.Max(0, machineLevel));
+        int rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
+
+        return baseCost * boughtMult * phaseMult * machineLevelMult * rebirthCostMult;
+
+v2 of the cost ^^^, adjusted it for better readability compared to v1
+Time Worked: 2hrs
