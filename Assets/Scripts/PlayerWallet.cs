@@ -19,6 +19,7 @@ public class PlayerWallet : MonoBehaviour
 
     public void ButtonBought()
     { buttonsBought++; }
+
     public void ResetButtons()
     {  buttonsBought = 0; }
 
