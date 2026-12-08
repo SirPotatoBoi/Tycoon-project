@@ -1,7 +1,5 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -12,22 +10,45 @@ public class UIManager : MonoBehaviour
     public GameObject pauseMenu;
 
     [Header("HUD Elements")]
-    public TextMeshProUGUI moneyTrackertext;
-    public TextMeshProUGUI rebirthTrackerText;
+    public TMP_Text moneyTrackerLabel;
+    public TMP_Text rebirthTrackerLabel;
+
+    [Header("Settings")]
+    public Slider sensitivitySlider;
+    public float minSensitivity = 10f;
+    public float maxSensitivity = 60f;
+    public float defaultSensitivity = 40f;
+
+    [Header("Settings Elements")]
+    public TMP_Text sensitvityPercentageLabel;
 
     [Header("Keybinds")]
     public Key pauseButton = Key.Escape;
 
     [Header("References")]
-    public PlayerMovement player;
     public PlayerWallet wallet;
+    public PlayerCamera cameraSensitivity;
 
     bool isPaused;
+    float playerSensitivity { get; set; }
 
     private void Start()
     {
+        PlayerPrefs.DeleteKey("PlayerSensitivity");
         hudMenu.SetActive(true);
         pauseMenu.SetActive(false);
+
+        if (sensitivitySlider != null)
+        {
+            sensitivitySlider.minValue = minSensitivity;
+            sensitivitySlider.maxValue = maxSensitivity;
+            sensitivitySlider.SetValueWithoutNotify(defaultSensitivity);
+        }
+
+        ApplySensitivity();
+        Debug.Log($"Default: {defaultSensitivity}");
+        Debug.Log($"Loaded: {playerSensitivity}");
+        Debug.Log($"Slider: {sensitivitySlider.value}");
     }
 
     void Update()
@@ -42,6 +63,24 @@ public class UIManager : MonoBehaviour
                 Resume();
         }
         UpdateTrackers();
+    }
+
+    public void SetPlayerSens(float sensitivity)
+    {
+        playerSensitivity = Mathf.Clamp(sensitivity, minSensitivity, maxSensitivity);
+
+        PlayerPrefs.SetFloat("PlayerSensitivity", playerSensitivity);
+        PlayerPrefs.Save();
+
+        ApplySensitivity();
+    }
+
+    private void ApplySensitivity()
+    {
+        if (cameraSensitivity != null)
+            cameraSensitivity.mouseSens = playerSensitivity;
+        else
+            Debug.Log("UIMANAGER: MISSING PLAYER CAMERA");
     }
 
     void Pause()
@@ -69,7 +108,8 @@ public class UIManager : MonoBehaviour
 
     public void UpdateTrackers()
     {
-        moneyTrackertext.text = $"${wallet.money}";
-        rebirthTrackerText.text = $"Rebirth {wallet.rebirthLevel}\n Current boost: x{wallet.rebirthLevel+1}";
+        moneyTrackerLabel.text = $"${wallet.money}";
+        rebirthTrackerLabel.text = $"Rebirth {wallet.rebirthLevel}\n Current boost: x{wallet.rebirthLevel+1}";
+        sensitvityPercentageLabel.text = $"{sensitivitySlider.value:f2}"; //f2 >> 2 decimal places
     }
 }

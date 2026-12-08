@@ -19,13 +19,14 @@ public class PlayerCamera : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked; // locks cursor to the middle of the screen
         Cursor.visible = false; // self explanitory
-
-        sensX = mouseSens;
-        sensY = mouseSens;
     }
 
     private void Update()
     {
+        //updates mouse sens to match with the slider in the options
+        sensX = mouseSens;
+        sensY = mouseSens;
+
         // get mouse input
         float mouseX = Mouse.current.delta.x.ReadValue() * Time.deltaTime * sensX;
         float mouseY = Mouse.current.delta.y.ReadValue() * Time.deltaTime * sensY;
