@@ -62,7 +62,6 @@ public class UIManager : MonoBehaviour
         hudMenu.SetActive(true);
         Cursor.lockState = CursorLockMode.Locked; // locks cursor
         Cursor.visible = false;
-        Mouse.current.WarpCursorPosition(new Vector2(0, 0));
     }
 
     public void Quit()
