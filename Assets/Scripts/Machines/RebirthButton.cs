@@ -14,6 +14,7 @@ public class RebirthButton : MonoBehaviour
     public GameObject[] droppers;
     public GameObject[] buttons;
     public GameObject[] phases;
+    public ButtonScript starterButton;
 
     [Header("Misc")]
     public Material[] materials; // index 0 = red/locked, index 1 = purple/canBuy
@@ -48,9 +49,16 @@ public class RebirthButton : MonoBehaviour
         foreach(var item in buttons)
         {  item.SetActive(true); }
 
+        ResetAllMachines();
         wallet.addRebirth();
+        starterButton.isStarterButton = true;
+        gameObject.SetActive(true);
         wallet.SetMoney(0);
+        wallet.ResetTotal();
         wallet.ResetButtons();
+
+        Debug.Log($"Buttons Bought: {wallet.buttonsBought}");
+        Debug.Log($"Total Buttons Bought: {wallet.totalButtonsBought}");
     }
 
     private void ClearCubes()
@@ -59,6 +67,18 @@ public class RebirthButton : MonoBehaviour
 
         foreach (var item in cubes)
         { Destroy(item.gameObject); }
+    }
+
+    private void ResetAllMachines()
+    {
+        foreach (var item in upgraders)
+        { item.GetComponent<UpgraderScript>().ResetLevel(); }
+
+        foreach (var item in droppers)
+        { item.GetComponent<DropperScript>().ResetLevel(); }
+
+        foreach (var item in buttons)
+        { item?.GetComponent<ButtonScript>().ResetButtons(); }
     }
 
     private void Awake()

@@ -7,7 +7,7 @@ public class DropperScript : MonoBehaviour
     public GameObject cube;
     public Transform cubeSpawnPoint;
 
-     private float dropInterval = 5.0f;
+    private float dropInterval = 5.0f;
     private float timer = 0.0f;
 
     void Update()
@@ -37,6 +37,12 @@ public class DropperScript : MonoBehaviour
     {
         dropperLevel++;
         dropInterval /= 1.25f;
+    }
+
+    public void ResetLevel()
+    {
+        dropperLevel = 0;
+        dropInterval = 5.0f;
     }
 
     public override string ToString()

@@ -35,5 +35,5 @@ public class PlayerWallet : MonoBehaviour
     public void AddToTotal()
     {  totalButtonsBought++; }
     public void ResetTotal()
-    {  buttonsBought = 0; }
+    {  totalButtonsBought = 0; }
 }

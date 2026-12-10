@@ -28,6 +28,9 @@ public class UpgraderScript : MonoBehaviour
     public void Upgrade()
     { upgraderLevel++; }
 
+    public void ResetLevel()
+    { upgraderLevel = 0; }
+
     public override string ToString()
     {
         return upgraderLevel == 0 ? "Buy New Upgrader" : $"Buy Upgrader Lvl {upgraderLevel + 1}";

@@ -58,6 +58,9 @@ public class ButtonScript : MonoBehaviour
 
         return baseCost * boughtMult * phaseMult * rebirthCostMult;
     }
+    
+    public void ResetButtons()
+    { bought = false; }
 
     private void OnTriggerEnter(Collider other)
     {
