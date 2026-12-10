@@ -4,7 +4,7 @@ using UnityEngine;
 public class RebirthButton : MonoBehaviour
 {
     [Header("Rebirth Info")]
-    public int cost;
+    public int baseCost;
 
     [Header("Refferences")]
     public PlayerWallet wallet;
@@ -69,7 +69,7 @@ public class RebirthButton : MonoBehaviour
         if (targetRenderer == null || materials == null || materials.Length < 2)
             return;
 
-        canBuy = (wallet.money >= cost);
+        canBuy = (wallet.money >= baseCost); //adjust later
         targetRenderer.material = canBuy ? materials[1] : materials[0];
     }
 }

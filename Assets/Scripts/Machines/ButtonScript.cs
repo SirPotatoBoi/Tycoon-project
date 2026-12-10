@@ -28,6 +28,13 @@ public class ButtonScript : MonoBehaviour
     private TMP_Text costText;
     private TMP_Text objectText;
 
+    int selectedMachine;
+
+    private void Start()
+    {
+        selectedMachine = upgrader == null ? 0 : 1; // 0 --> dropper, 1 --> upgrader
+    }
+
     private int AdjustedUpgradeCost()
     {
         if (isStarterButton)
@@ -35,7 +42,7 @@ public class ButtonScript : MonoBehaviour
 
         int boughtMult = Mathf.Max(0, wallet.totalButtonsBought) + 1;
         int phaseMult = Mathf.Max(1, phaseProgressTracker.phaseNumber);
-        int machineLevelMult = (Mathf.Max(0, machineLevel) * 2);
+        int machineLevelMult = (Mathf.Max(0, selectedMachine == 0? dropper.dropperLevel : upgrader.upgraderLevel) * 2);
         int rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
 
         return baseCost * boughtMult * phaseMult * machineLevelMult * rebirthCostMult;
@@ -50,12 +57,6 @@ public class ButtonScript : MonoBehaviour
         int rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
 
         return baseCost * boughtMult * phaseMult * rebirthCostMult;
-    }
-    int selectedMachine;
-
-    private void Start()
-    {
-        selectedMachine = upgrader == null ? 0 : 1; // 0 --> dropper, 1 --> upgrader
     }
 
     private void OnTriggerEnter(Collider other)
@@ -145,8 +146,10 @@ public class ButtonScript : MonoBehaviour
                 objectText = tmp;
         }
 
-        if (costText != null)
+        if (!bought)
             costText.text = $"${AdjustedCost()}";
+        else
+            costText.text = $"${AdjustedUpgradeCost()}";
 
         if (objectText != null)
         {
@@ -163,7 +166,10 @@ public class ButtonScript : MonoBehaviour
         if (targetRenderer == null || materials == null || materials.Length < 2)
             return;
 
-        canBuy = (wallet.money >= AdjustedCost());
+        if (!bought)
+            canBuy = (wallet.money >= AdjustedCost());
+        else
+            canBuy = (wallet.money >= AdjustedUpgradeCost());
         targetRenderer.material = canBuy ? materials[1] : materials[0];
     }
 }

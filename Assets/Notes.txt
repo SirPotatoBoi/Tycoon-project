@@ -12,6 +12,7 @@ Mostly did alot of scripting today, got a basic version of a tycoon working
 Buttons work perfectly as intended
 
 Time worked: 4hrs
+Total hours worked this week: 5hrs
 
 ---------------------------------------------------------[ Dec 07 ]---------------------------------------------------------
 Mainly did a lot of building the tycoon itself, got a simple phase sysetm working, buy all the buttons from phase 1 to unlock phase 2, then phase 3, so on so fourth
