@@ -90,4 +90,11 @@ and said button then makes the conveyors active, basically just the same kinda t
 
 I also massively revamped the backend coding, previously most of my things needed to manually be set but I was learning a bit on auto setters and syncing, so now mostly everything syncs by itself which makes expansion so much easier / less tedious
 
+Things to do once im back
+Finish up upgrader visuals
+Block out some decorations,
+Think of anything extra i could add with the remaining time
+
+Other than that the game itself is complete, the economy still needs some balancing tho
+
 Time Worked: 3hrs
