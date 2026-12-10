@@ -671,6 +671,10 @@ PrefabInstance:
       value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: upgrader
+      value: 
+      objectReference: {fileID: 1776730204}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
       objectReference: {fileID: 430443405}
@@ -1666,7 +1670,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 209906055433178058, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.06514
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 209906055433178058, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1674,7 +1678,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 209906055433178058, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.0108423
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 209906055433178058, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1708,17 +1712,29 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 132293313}
+    - target: {fileID: 2470373789226484471, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: m_VersionIndex
+      value: 270
+      objectReference: {fileID: 0}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: rebirthButton
+      value: 
+      objectReference: {fileID: 252877667}
+    - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
+      propertyPath: starterButton
+      value: 
+      objectReference: {fileID: 1771391139}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: phases.Array.size
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: buttons.Array.size
-      value: 22
+      value: 21
       objectReference: {fileID: 0}
     - target: {fileID: 5566773980335670802, guid: 4cefbf1138a4840449caf9a7c43ea017, type: 3}
       propertyPath: droppers.Array.size
@@ -2524,14 +2540,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 149643953}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.43486, y: 0, z: 4.01084}
+  m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
+  m_LocalPosition: {x: 21, y: 0, z: -21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 115241493}
   m_Father: {fileID: 1951124957}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!114 &149643955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4753,7 +4769,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 4
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -4794,6 +4810,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 300944303}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &300944306 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 300944303}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300944304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!43 &321481022
 Mesh:
   m_ObjectHideFlags: 0
@@ -5250,7 +5277,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 5
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -5291,6 +5318,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 326847016}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &326847019 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 326847016}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326847017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -5623,6 +5661,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 491955368}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -7409,7 +7451,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 4
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -7450,6 +7492,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 491955365}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &491955368 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 491955365}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 491955366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!1001 &508843432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7466,6 +7519,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 1881678708}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -9530,6 +9587,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2037296332}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 2098390023}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
       objectReference: {fileID: 2098390021}
@@ -9993,6 +10054,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 300944306}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -11370,6 +11435,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2037296332}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 751258456}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
       objectReference: {fileID: 751258454}
@@ -12113,7 +12182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 3
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -12154,6 +12223,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 751258453}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &751258456 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 751258453}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 751258454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!43 &753102150
 Mesh:
   m_ObjectHideFlags: 0
@@ -12901,6 +12981,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 326847019}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -14215,7 +14299,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 6
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -14256,6 +14340,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 869933041}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &869933044 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 869933041}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 869933042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!1001 &875049400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14272,6 +14367,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 1296239024}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -15507,7 +15606,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 3
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -15548,6 +15647,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 976656547}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &976656550 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 976656547}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976656548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!1001 &978670622
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16045,6 +16155,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 869933044}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -16596,7 +16710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 6
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -16637,6 +16751,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 1032766014}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1032766017 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 1032766014}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032766015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!43 &1040085925
 Mesh:
   m_ObjectHideFlags: 0
@@ -17489,7 +17614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 6
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -17530,6 +17655,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 1079009630}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1079009633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 1079009630}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079009631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!43 &1083494443
 Mesh:
   m_ObjectHideFlags: 0
@@ -18138,6 +18274,10 @@ PrefabInstance:
       propertyPath: baseCost
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: upgrader
+      value: 
+      objectReference: {fileID: 1729368497}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: nextPhase
       value: 
@@ -20352,7 +20492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 3
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -20393,6 +20533,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 1296239021}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1296239024 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 1296239021}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296239022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!1001 &1296636380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20491,7 +20642,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 4
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -20532,6 +20683,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 1296636380}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1296636383 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 1296636380}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296636381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!43 &1298641714
 Mesh:
   m_ObjectHideFlags: 0
@@ -23846,6 +24008,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2037296332}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 1296636383}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
       objectReference: {fileID: 1296636381}
@@ -25159,6 +25325,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 976656550}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -29047,7 +29217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6321433961527916296, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_Name
-      value: Dropper Button
+      value: Starter Dropper Button
       objectReference: {fileID: 0}
     - target: {fileID: 7279243896691319991, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29698,7 +29868,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 771109453641613071, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
       propertyPath: m_Name
-      value: Upgrader Lvl 3
+      value: Upgrader
       objectReference: {fileID: 0}
     - target: {fileID: 771109453641613071, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
       propertyPath: m_IsActive
@@ -29786,6 +29956,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8777344644505707687, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
   m_PrefabInstance: {fileID: 1729368495}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1729368497 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4808418388020689415, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
+  m_PrefabInstance: {fileID: 1729368495}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496322074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba017878ddc0b6341b8967d658169f12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgraderScript
 --- !u!43 &1734083474
 Mesh:
   m_ObjectHideFlags: 0
@@ -30414,6 +30595,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7279243896691319991, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
   m_PrefabInstance: {fileID: 1702769799}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1771391139 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+  m_PrefabInstance: {fileID: 1702769799}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523259124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3c1ca61a3d632343ac0301936eea3c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
 --- !u!1001 &1776304563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30533,7 +30725,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 771109453641613071, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
       propertyPath: m_Name
-      value: Upgrader Lvl 2
+      value: Upgrader
       objectReference: {fileID: 0}
     - target: {fileID: 771109453641613071, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
       propertyPath: m_IsActive
@@ -30621,6 +30813,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8777344644505707687, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
   m_PrefabInstance: {fileID: 1776730202}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1776730204 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4808418388020689415, guid: d68636f9fb6585940bd9f19dc8ce13dc, type: 3}
+  m_PrefabInstance: {fileID: 1776730202}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 460344989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba017878ddc0b6341b8967d658169f12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgraderScript
 --- !u!43 &1782096225
 Mesh:
   m_ObjectHideFlags: 0
@@ -32531,7 +32734,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 5
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -32572,6 +32775,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 1881678705}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1881678708 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 1881678705}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881678706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!1001 &1891879462
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32588,6 +32802,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 1032766017}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -32694,6 +32912,10 @@ PrefabInstance:
       propertyPath: wallet
       value: 
       objectReference: {fileID: 2037296332}
+    - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
+      propertyPath: dropper
+      value: 
+      objectReference: {fileID: 1079009633}
     - target: {fileID: 2184775634077800792, guid: ad2e224de5cadd14a8e25e220a873411, type: 3}
       propertyPath: machine
       value: 
@@ -35329,7 +35551,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_Name
-      value: Dropper Lvl 5
+      value: Dropper
       objectReference: {fileID: 0}
     - target: {fileID: 5525310917502197285, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
       propertyPath: m_IsActive
@@ -35370,6 +35592,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2076606199510260785, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
   m_PrefabInstance: {fileID: 2098390020}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2098390023 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7317371779816403505, guid: 70bd7bfc00c37104d80aafae42dd99e1, type: 3}
+  m_PrefabInstance: {fileID: 2098390020}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2098390021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52d55629ed0cee40bb83d865366f1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropperScript
 --- !u!1 &2125025817
 GameObject:
   m_ObjectHideFlags: 0

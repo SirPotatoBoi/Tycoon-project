@@ -52,7 +52,6 @@ public class RebirthButton : MonoBehaviour
         ResetAllMachines();
         wallet.addRebirth();
         starterButton.isStarterButton = true;
-        gameObject.SetActive(true);
         wallet.SetMoney(0);
         wallet.ResetTotal();
         wallet.ResetButtons();

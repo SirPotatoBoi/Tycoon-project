@@ -51,5 +51,8 @@ Also got some volume sliders (Master/Music/Sfx) which works perfectly as intende
 Next on the to do list is adding propper upgradable machines, tweaking the rebirth button script since the cost is static right now
 Got some really good progress on the upgrading system, it also adjust depending on if youre buying the button for the first time or upgrading an existing machine
 Obviously upgrading is alot more expensive
+Fixed an issue with the rebirth button, it was being scanned in a foreach for a component it didnt have so instead of putting it in the buttons array
+then i realized i didnt even really need to interact with it directly anyways since its phase already gets set to inactive once its used meaning i dont have to set
+the button to inactive and back to active like the other buttons
 
-Time Worked: 4hrs
+Time Worked: 5hrs
