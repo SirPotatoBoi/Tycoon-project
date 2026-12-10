@@ -80,3 +80,14 @@ Droppers now show their stats on the back and slowly turn golden as they are upg
 the meshrenderer meaning even droppers that arent maxxed drop golden cubes
 
 Fixed the issue by instead switching the material of the spawned instance, works perfectly as intended now
+
+Forgot i had work today so i cant sit and grind as much as I wanted to, but ill probably be back to it once Im back anywho
+
+Finalized the visual system, previously had a bug where the rebirth button didnt reset the droppers properly, next on the list will be to make the upgraders visually upgraded aswell, just like the droppers
+
+Also made the conveyors purchasble instead of just appearing once you reach the milestone, previously as soon as you reached the next phase milestone the conveyor would just poof into existence, but now instead a button poofs into existence
+and said button then makes the conveyors active, basically just the same kinda thing as the machines
+
+I also massively revamped the backend coding, previously most of my things needed to manually be set but I was learning a bit on auto setters and syncing, so now mostly everything syncs by itself which makes expansion so much easier / less tedious
+
+Time Worked: 3hrs
