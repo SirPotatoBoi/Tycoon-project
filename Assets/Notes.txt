@@ -51,8 +51,13 @@ Also got some volume sliders (Master/Music/Sfx) which works perfectly as intende
 Next on the to do list is adding propper upgradable machines, tweaking the rebirth button script since the cost is static right now
 Got some really good progress on the upgrading system, it also adjust depending on if youre buying the button for the first time or upgrading an existing machine
 Obviously upgrading is alot more expensive
+
 Fixed an issue with the rebirth button, it was being scanned in a foreach for a component it didnt have so instead of putting it in the buttons array
 then i realized i didnt even really need to interact with it directly anyways since its phase already gets set to inactive once its used meaning i dont have to set
 the button to inactive and back to active like the other buttons
+
+The tycoon itself is 100% completeted, so tomorrow will be spent mainly trying to put some decorative buttons around the tycoon, and i want
+to try and make a couple basic obbies to give the player something to do while waiting to get money, the obbies of course would reward the player with
+either money or boosts depending on which obbie was completeed (ei. easy gives 200% of your current money, medium gives x2 money boost for 5mins, etc etc.)
 
 Time Worked: 5hrs
