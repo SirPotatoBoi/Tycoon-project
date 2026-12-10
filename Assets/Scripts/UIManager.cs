@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text moneyTrackerLabel;
     public TMP_Text rebirthTrackerLabel;
 
-    [Header("Settings")]
+    [Header("Sensitivity Settings")]
     public Slider sensitivitySlider;
     public float minSensitivity = 10f;
     public float maxSensitivity = 60f;
@@ -21,6 +21,14 @@ public class UIManager : MonoBehaviour
 
     [Header("Settings Elements")]
     public TMP_Text sensitvityPercentageLabel;
+    public TMP_Text masterVolPercentage;
+    public TMP_Text musicVolPercentage;
+    public TMP_Text sfxVolPercentage;
+
+    [Header("Volume Settings")]
+    public Slider masterVolSlider;
+    public Slider musicVolSlider;
+    public Slider sfxVolSlider;
 
     [Header("Keybinds")]
     public Key pauseButton = Key.Escape;
@@ -34,21 +42,23 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        PlayerPrefs.DeleteKey("PlayerSensitivity");
         hudMenu.SetActive(true);
         pauseMenu.SetActive(false);
 
-        if (sensitivitySlider != null)
+        if (sensitivitySlider != null && masterVolSlider != null && musicVolSlider != null && sfxVolSlider != null)
         {
             sensitivitySlider.minValue = minSensitivity;
             sensitivitySlider.maxValue = maxSensitivity;
             sensitivitySlider.SetValueWithoutNotify(defaultSensitivity);
+
+            masterVolSlider.value = PlayerPrefs.GetFloat("MasterVolume");
+            musicVolSlider.value = PlayerPrefs.GetFloat("MusicVolume");
+            sfxVolSlider.value  = PlayerPrefs.GetFloat("SfxVolume");
         }
+        else
+            Debug.Log("UIMANAGER: MISSING SLIDER");
 
         ApplySensitivity();
-        Debug.Log($"Default: {defaultSensitivity}");
-        Debug.Log($"Loaded: {playerSensitivity}");
-        Debug.Log($"Slider: {sensitivitySlider.value}");
     }
 
     void Update()
@@ -110,6 +120,11 @@ public class UIManager : MonoBehaviour
     {
         moneyTrackerLabel.text = $"${wallet.money}";
         rebirthTrackerLabel.text = $"Rebirth {wallet.rebirthLevel}\n Current boost: x{wallet.rebirthLevel+1}";
+        
         sensitvityPercentageLabel.text = $"{sensitivitySlider.value:f2}"; //f2 >> 2 decimal places
+
+        masterVolPercentage.text = $"{masterVolSlider.value * 100:f0}%";
+        musicVolPercentage.text = $"{musicVolSlider.value * 100:f0}%";
+        sfxVolPercentage.text = $"{sfxVolSlider.value * 100:f0}%";
     }
 }
