@@ -71,3 +71,12 @@ Make some random decorations and make them purchasable if the time gives
 Use whatever time is left to create obbies
 
 Time Worked: 6hrs
+
+---------------------------------------------------------[ Dec 10 ]---------------------------------------------------------
+Dawn of the final day
+Started working on better visual feedback after some control testing (letting some friends test the game and give feedback)
+
+Droppers now show their stats on the back and slowly turn golden as they are upgraded, then at max level the cube they drop also becomes gold, did introduce a new bug though, since im directly changing
+the meshrenderer meaning even droppers that arent maxxed drop golden cubes
+
+Fixed the issue by instead switching the material of the spawned instance, works perfectly as intended now

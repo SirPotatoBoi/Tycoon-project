@@ -17,6 +17,7 @@ public class DropperScript : MonoBehaviour
     private float dropInterval = 5.0f;
     private float timer = 0.0f;
     private bool bought = false;
+    private bool maxLevel = false;
 
     private TMP_Text machineLevelLabel { get; set; }
     private TMP_Text machineStatsLabel { get; set; }
@@ -57,7 +58,11 @@ public class DropperScript : MonoBehaviour
         GameObject spawnedCube = Instantiate(cube, cubeSpawnPoint.position, cubeSpawnPoint.rotation);
 
         if (spawnedCube.TryGetComponent<CubeValue>(out CubeValue cubeValue))
-        { cubeValue.SetValue(dropperLevel * 5); }
+        { 
+            cubeValue.SetValue(dropperLevel * 5);
+            if (maxLevel)
+                spawnedCube.GetComponent<MeshRenderer>().material = upgradedMaterial;
+        }
         else
             Debug.Log("CUBE: MISSING SCRIPT");
 
@@ -76,7 +81,7 @@ public class DropperScript : MonoBehaviour
         upgradeIndex++;
 
         if (upgradeIndex == 5)
-            cube.GetComponent<MeshRenderer>().material = upgradedMaterial;
+            maxLevel = true;
     }
 
     public void ResetLevel()
