@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class UpgraderScript : MonoBehaviour
 {
-    public int upgraderLevel = 1;
+    public int upgraderLevel {  get; private set; }
     public TMP_Text valueText;
 
-    void Awake()
+    void Update()
     {
         if (valueText == null)
             Debug.Log("UPGRADER: MISSING VALUETEXT");
@@ -23,5 +23,13 @@ public class UpgraderScript : MonoBehaviour
         {
             cube.SetValue(cube.Value * (upgraderLevel*2));
         }
+    }
+
+    public void Upgrade()
+    { upgraderLevel++; }
+
+    public override string ToString()
+    {
+        return upgraderLevel == 0 ? "Buy New Upgrader" : $"Buy Upgrader Lvl {upgraderLevel + 1}";
     }
 }

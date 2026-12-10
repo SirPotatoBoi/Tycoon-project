@@ -1,12 +1,13 @@
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
 public class DropperScript : MonoBehaviour
 {
-    public int dropperLevel = 1;
+    public int dropperLevel { get; private set; }
     public GameObject cube;
     public Transform cubeSpawnPoint;
 
-    [SerializeField] private float dropInterval = 5.0f;
+     private float dropInterval = 5.0f;
     private float timer = 0.0f;
 
     void Update()
@@ -19,6 +20,7 @@ public class DropperScript : MonoBehaviour
             DropItem();
         }
     }
+
     void DropItem()
     {
         GameObject spawnedCube = Instantiate(cube, cubeSpawnPoint.position, cubeSpawnPoint.rotation);
@@ -29,5 +31,16 @@ public class DropperScript : MonoBehaviour
             Debug.Log("CUBE: MISSING SCRIPT");
 
         AudioManager.Instance?.PlayDropperSound();
+    }
+
+    public void Upgrade()
+    {
+        dropperLevel++;
+        dropInterval /= 1.25f;
+    }
+
+    public override string ToString()
+    {
+        return dropperLevel == 0 ? "Buy New Dropper" : $"Buy Dropper Lvl {dropperLevel + 1}";
     }
 }

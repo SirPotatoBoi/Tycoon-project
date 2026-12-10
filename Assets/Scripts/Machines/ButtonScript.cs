@@ -1,3 +1,4 @@
+using System.Reflection.PortableExecutable;
 using TMPro;
 using UnityEngine;
 
@@ -9,7 +10,9 @@ public class ButtonScript : MonoBehaviour
     public int baseCost = 20;
 
     [Header("Refferences")]
-    public PlayerWallet wallet;
+    public DropperScript dropper; //leave one or the other null depending on what the button is assigned to
+    public UpgraderScript upgrader = null;
+    public PlayerWallet wallet = null;
 
     [Header("Next Phase")]
     public GameObject nextPhase;
@@ -20,21 +23,39 @@ public class ButtonScript : MonoBehaviour
     public bool isStarterButton = false;
 
     private bool canBuy = false;
+    private bool bought = false;
     private MeshRenderer targetRenderer;
     private TMP_Text costText;
     private TMP_Text objectText;
 
+    private int AdjustedUpgradeCost()
+    {
+        if (isStarterButton)
+            return 0;
+
+        int boughtMult = Mathf.Max(0, wallet.totalButtonsBought) + 1;
+        int phaseMult = Mathf.Max(1, phaseProgressTracker.phaseNumber);
+        int machineLevelMult = (Mathf.Max(0, machineLevel) * 2);
+        int rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
+
+        return baseCost * boughtMult * phaseMult * machineLevelMult * rebirthCostMult;
+    }
     private int AdjustedCost()
     {
         if (isStarterButton)
             return 0;
 
-        int boughtMult = Mathf.Max(0, wallet.buttonsBought) + 1;
+        int boughtMult = Mathf.Max(0, wallet.totalButtonsBought) + 1;
         int phaseMult = Mathf.Max(1, phaseProgressTracker.phaseNumber);
-        int machineLevelMult = (Mathf.Max(0, machineLevel));
         int rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
 
-        return baseCost * boughtMult * phaseMult * machineLevelMult * rebirthCostMult;
+        return baseCost * boughtMult * phaseMult * rebirthCostMult;
+    }
+    int selectedMachine;
+
+    private void Start()
+    {
+        selectedMachine = upgrader == null ? 0 : 1; // 0 --> dropper, 1 --> upgrader
     }
 
     private void OnTriggerEnter(Collider other)
@@ -43,14 +64,57 @@ public class ButtonScript : MonoBehaviour
         {
             if (canBuy)
             {
-                machine.SetActive(true);
-                wallet.RemoveMoney(AdjustedCost());
-                gameObject.SetActive(false);
-                phaseProgressTracker.CounterUp();
+                if (!bought)
+                {
+                    if (selectedMachine == 0)
+                        dropper.Upgrade();
+                    else
+                        upgrader.Upgrade();
+
+                    machine.SetActive(true);
+                    wallet.RemoveMoney(AdjustedCost());
+                    phaseProgressTracker.CounterUp();
+                    bought = true;
+                }
+
+                else
+                {
+                    if (selectedMachine == 0)
+                    {
+                        if (dropper.dropperLevel < 5)
+                        { 
+                            wallet.RemoveMoney(AdjustedUpgradeCost());
+                            dropper.Upgrade();
+                        }
+                        else
+                        {
+                            wallet.RemoveMoney(AdjustedUpgradeCost());
+                            dropper.Upgrade();
+                            gameObject.SetActive(false);
+                        }
+                    }
+                    else if (selectedMachine == 1)
+                    {
+                        if (upgrader.upgraderLevel < 3)
+                        {
+                            wallet.RemoveMoney(AdjustedCost());
+                            upgrader.Upgrade();
+                        }
+                        else
+                        {
+                            wallet.RemoveMoney(AdjustedCost());
+                            upgrader.Upgrade();
+                            gameObject.SetActive(false);
+                        }
+                    }
+                }
                 AudioManager.Instance?.PlayButtonSound();
                 
                 if (!isStarterButton)
                     wallet.ButtonBought();
+
+                isStarterButton = false;
+                wallet.AddToTotal();
 
                 if (phaseProgressTracker.counter == phaseProgressTracker.buttonsNeeded)
                 {
@@ -63,31 +127,10 @@ public class ButtonScript : MonoBehaviour
                 Debug.Log("NOT ENOUGH MONEY");
         }
     }
-
-    //void Awake()
-    //{
-    //    targetRenderer = GetComponentInChildren<MeshRenderer>();
-
-    //    TMP_Text[] texts = GetComponentsInChildren<TMP_Text>(true);
-    //    foreach (TMP_Text tmp in texts)
-    //    {
-    //        if (tmp.name == "CostText")
-    //            costText = tmp;
-    //        else if (tmp.name == "ObjectText")
-    //            objectText = tmp;
-    //    }
-
-    //    if (costText != null)
-    //        costText.text = $"${cost}";
-
-    //    if (objectText != null)
-    //    {
-    //        string label = (machine != null && !string.IsNullOrWhiteSpace(machine.name))
-    //                ? machine.name
-    //                : "Item";
-    //        objectText.text = label;
-    //    }
-    //}
+    private void OnTriggerStay(Collider other)
+    {
+        return;
+    }
 
     void Update()
     {
@@ -107,9 +150,13 @@ public class ButtonScript : MonoBehaviour
 
         if (objectText != null)
         {
-            string label = (machine != null && !string.IsNullOrWhiteSpace(machine.name))
-                    ? machine.name
-                    : "Item";
+            string label = "null";
+
+            if (selectedMachine == 0)
+                label = dropper.ToString();
+            else
+                label = upgrader.ToString();
+
             objectText.text = label;
         }
 
