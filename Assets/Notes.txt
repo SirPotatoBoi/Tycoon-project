@@ -70,4 +70,4 @@ Make upgrades visually apparent
 Make some random decorations and make them purchasable if the time gives
 Use whatever time is left to create obbies
 
-Time Worked: 5hrs
+Time Worked: 6hrs
