@@ -48,5 +48,7 @@ Forgot to take down notes, so ill just try to sum up what i got done thus far to
 Started and finished the audiomanager, aswell as implementing propper audio (Background music, dropper / button sounds)
 Also got some volume sliders (Master/Music/Sfx) which works perfectly as intended
 Next on the to do list is adding propper upgradable machines, tweaking the rebirth button script since the cost is static right now
+Got some really good progress on the upgrading system, it also adjust depending on if youre buying the button for the first time or upgrading an existing machine
+Obviously upgrading is alot more expensive
 
-Time Worked: 2hrs
+Time Worked: 4hrs
