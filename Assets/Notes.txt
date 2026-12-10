@@ -3,12 +3,14 @@ jotting down thoughts, extra ideas, or what ive just got done
 
 ---------------------------------------------------------[ Dec 05 ]---------------------------------------------------------
 Worked on basic blockout prefabs for the dropper, seller, cube, button and conveyor and bare bones scripts for the playerWallet to keep track of money
+
 Time worked: roughly 1hr
 
 ---------------------------------------------------------[ Dec 06 ]---------------------------------------------------------
 Got the dropper and seller working, aswell as a very basic economy, the dropper sets the value of the cube to DropperLevel * 5, (ei. lvl1 * 5 = $5, lvl2 * 5 = $10) got a rough version of the button to work, aswell as a rough version of the conveyors
 Mostly did alot of scripting today, got a basic version of a tycoon working
 Buttons work perfectly as intended
+
 Time worked: 4hrs
 
 ---------------------------------------------------------[ Dec 07 ]---------------------------------------------------------
@@ -20,6 +22,7 @@ For now the only things that are buyable with buttons are the droppers themselve
 I also wanna eventually add some base building once the core tycoon itself is done
 Got a basic version of the rebirth system working, it adds a +1x modifier per rebirth (Rebirth 0 = x1, Rebirth 1 = x2)
 Finished the gameplay loop, v1.0 is officially ready, balancing will be next
+
 Time Worked: roughly 5hrs? i kinda lost track
 
 ---------------------------------------------------------[ Dec 08 ]---------------------------------------------------------
@@ -37,4 +40,13 @@ int boughtMult = Mathf.Max(0, wallet.buttonsBought) + 1;
 v2 of the cost ^^^, adjusted it for better readability compared to v1
 Added a sensitvity slider in the pause menu, the code is so janky that im supprised it even works in the first place, it is NOT multiscene friendly at all, its stupidly hardcoded
 In terms of other options though i do wanna add some volume sliders (music/sounds/master) once i actually add in sounds, hopefully thatle be implemented a bit better than the sensitivity
+
 Time Worked: 4hrs
+
+---------------------------------------------------------[ Dec 09 ]---------------------------------------------------------
+Forgot to take down notes, so ill just try to sum up what i got done thus far today
+Started and finished the audiomanager, aswell as implementing propper audio (Background music, dropper / button sounds)
+Also got some volume sliders (Master/Music/Sfx) which works perfectly as intended
+Next on the to do list is adding propper upgradable machines, tweaking the rebirth button script since the cost is static right now
+
+Time Worked: 2hrs
