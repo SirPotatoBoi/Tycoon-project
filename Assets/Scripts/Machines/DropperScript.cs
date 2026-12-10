@@ -12,6 +12,7 @@ public class DropperScript : MonoBehaviour
     [Header("Upgrade Visuals")]
     public MeshRenderer[] machineParts;
     public Material upgradedMaterial;
+    public Material defaultMaterial;
     private int upgradeIndex = 0;
 
     private float dropInterval = 5.0f;
@@ -88,6 +89,13 @@ public class DropperScript : MonoBehaviour
     {
         dropperLevel = 0;
         dropInterval = 5.0f;
+
+        maxLevel = false;
+        bought = false;
+
+        upgradeIndex = 0;
+        foreach (var item in machineParts)
+            item.material = defaultMaterial;
     }
 
     public override string ToString()

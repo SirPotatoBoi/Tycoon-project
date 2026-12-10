@@ -4,19 +4,27 @@ using UnityEngine;
 
 public class ButtonScript : MonoBehaviour
 {
+    public enum MachineType
+    {
+        Dropper,
+        Upgrader,
+        Conveyor
+    }
+
     [Header("Machine, level and base cost")]
     public GameObject machine;
-    public int machineLevel;
     public int baseCost = 20;
+    public MachineType machineType;
 
     [Header("Refferences")]
-    public DropperScript dropper; //leave one or the other null depending on what the button is assigned to
-    public UpgraderScript upgrader = null;
-    public PlayerWallet wallet = null;
+    private DropperScript dropper;
+    private UpgraderScript upgrader;
+    private PhaseButtonCounter conveyor;
+    private PlayerWallet wallet;
 
     [Header("Next Phase")]
     public GameObject nextPhase;
-    public PhaseButtonCounter phaseProgressTracker;
+    private PhaseButtonCounter phaseProgressTracker;
 
     [Header("Misc")]
     public Material[] materials; // index 0 = red/locked, index 1 = green/canBuy
@@ -28,11 +36,12 @@ public class ButtonScript : MonoBehaviour
     private TMP_Text costText;
     private TMP_Text objectText;
 
-    int selectedMachine;
-
     private void Start()
     {
-        selectedMachine = upgrader == null ? 0 : 1; // 0 --> dropper, 1 --> upgrader
+        SyncMachineReferences();
+        wallet = FindAnyObjectByType<PlayerWallet>();
+
+        phaseProgressTracker = nextPhase.GetComponent<PhaseButtonCounter>();
     }
 
     private int AdjustedUpgradeCost()
@@ -40,9 +49,29 @@ public class ButtonScript : MonoBehaviour
         if (isStarterButton)
             return 0;
 
+        int currentLevel = 0;
+
+        switch (machineType)
+        {
+            case MachineType.Dropper:
+                if (dropper != null)
+                    currentLevel = dropper.dropperLevel;
+                break;
+
+            case MachineType.Upgrader:
+                if (upgrader != null)
+                    currentLevel = upgrader.upgraderLevel;
+                break;
+
+            case MachineType.Conveyor:
+                if (conveyor != null)
+                    currentLevel = conveyor.phaseNumber;
+                break;
+        }
+
         int boughtMult = Mathf.Max(0, wallet.totalButtonsBought) + 1;
         int phaseMult = Mathf.Max(1, phaseProgressTracker.phaseNumber);
-        int machineLevelMult = (Mathf.Max(0, selectedMachine == 0? dropper.dropperLevel : upgrader.upgraderLevel) * 2);
+        int machineLevelMult = (Mathf.Max(0, currentLevel) * 2);
         int rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
 
         return baseCost * boughtMult * phaseMult * machineLevelMult * rebirthCostMult;
@@ -62,6 +91,31 @@ public class ButtonScript : MonoBehaviour
     public void ResetButtons()
     { bought = false; }
 
+    private void SyncMachineReferences()
+    {
+        dropper = null;
+        upgrader = null;
+        conveyor = null;
+
+        if (machine == null)
+        { Debug.Log("BUTTON: NO MACHINE ASSIGNED"); return; }
+
+        switch (machineType)
+        {
+            case MachineType.Dropper:
+                machine.TryGetComponent(out dropper);
+                break;
+
+            case MachineType.Upgrader:
+                machine.TryGetComponent(out upgrader);
+                break;
+
+            case MachineType.Conveyor:
+                machine.TryGetComponent(out conveyor);
+                break;
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -70,10 +124,20 @@ public class ButtonScript : MonoBehaviour
             {
                 if (!bought)
                 {
-                    if (selectedMachine == 0)
-                        dropper.Upgrade();
-                    else
-                        upgrader.Upgrade();
+                    switch (machineType)
+                    {
+                        case MachineType.Dropper:
+                            dropper.Upgrade();
+                            break;
+
+                        case MachineType.Upgrader:
+                            upgrader.Upgrade();
+                            break;
+
+                        case MachineType.Conveyor:
+                            gameObject.SetActive(false);
+                            break;
+                    }
 
                     machine.SetActive(true);
                     wallet.RemoveMoney(AdjustedCost());
@@ -83,34 +147,37 @@ public class ButtonScript : MonoBehaviour
 
                 else
                 {
-                    if (selectedMachine == 0)
+                    switch(machineType)
                     {
-                        if (dropper.dropperLevel < 5)
-                        { 
-                            wallet.RemoveMoney(AdjustedUpgradeCost());
-                            dropper.Upgrade();
-                        }
-                        else
-                        {
-                            wallet.RemoveMoney(AdjustedUpgradeCost());
-                            dropper.Upgrade();
-                            gameObject.SetActive(false);
-                        }
+                        case MachineType.Dropper:
+                            if (dropper.dropperLevel < 5)
+                            {
+                                wallet.RemoveMoney(AdjustedUpgradeCost());
+                                dropper.Upgrade();
+                            }
+                            else
+                            {
+                                wallet.RemoveMoney(AdjustedUpgradeCost());
+                                dropper.Upgrade();
+                                gameObject.SetActive(false);
+                            }
+                            break;
+
+                        case MachineType.Upgrader:
+                            if (upgrader.upgraderLevel < 3)
+                            {
+                                wallet.RemoveMoney(AdjustedCost());
+                                upgrader.Upgrade();
+                            }
+                            else
+                            {
+                                wallet.RemoveMoney(AdjustedCost());
+                                upgrader.Upgrade();
+                                gameObject.SetActive(false);
+                            }
+                            break;
                     }
-                    else if (selectedMachine == 1)
-                    {
-                        if (upgrader.upgraderLevel < 3)
-                        {
-                            wallet.RemoveMoney(AdjustedCost());
-                            upgrader.Upgrade();
-                        }
-                        else
-                        {
-                            wallet.RemoveMoney(AdjustedCost());
-                            upgrader.Upgrade();
-                            gameObject.SetActive(false);
-                        }
-                    }
+
                 }
                 AudioManager.Instance?.PlayButtonSound();
                 
@@ -124,7 +191,6 @@ public class ButtonScript : MonoBehaviour
                 {
                     nextPhase.SetActive(true);
                     phaseProgressTracker.CounterReset();
-                    Debug.Log($"COUNTER: {phaseProgressTracker.counter}");
                 }
             }
             else
@@ -158,10 +224,20 @@ public class ButtonScript : MonoBehaviour
         {
             string label = "null";
 
-            if (selectedMachine == 0)
-                label = dropper.ToString();
-            else
-                label = upgrader.ToString();
+            switch (machineType)
+            {
+                case MachineType.Dropper:
+                    label = dropper.ToString();
+                    break;
+
+                case MachineType.Upgrader:
+                    label = upgrader.ToString();
+                    break;
+
+                case MachineType.Conveyor:
+                    label = "Buy New Conveyor";
+                    break;
+            }
 
             objectText.text = label;
         }

@@ -13,6 +13,7 @@ public class RebirthButton : MonoBehaviour
     public GameObject[] upgraders;
     public GameObject[] droppers;
     public GameObject[] buttons;
+    public GameObject[] phaseContainers;
     public GameObject[] phases;
     public ButtonScript starterButton;
 
@@ -28,7 +29,6 @@ public class RebirthButton : MonoBehaviour
         {
             if (canBuy)
             {
-                gameObject.SetActive(false);
                 ClearCubes();
                 Rebirth();
             }
@@ -37,16 +37,19 @@ public class RebirthButton : MonoBehaviour
 
     private void Rebirth()
     {
-        foreach (var item in upgraders)
+        foreach (var item in upgraders) // sets all upgraders to inactive
         { item.SetActive(false); }
 
-        foreach (var item in droppers)
+        foreach (var item in droppers) // sets all droppers to inactive
         { item.SetActive(false); }
 
-        foreach(var item in phases)
+        foreach (var item in phaseContainers) // sets all phase containers to inactive
+        { item.SetActive(false); }
+
+        foreach(var item in phases) // sets all phases to inactive
         {  item.SetActive(false); }
 
-        foreach(var item in buttons)
+        foreach(var item in buttons) // sets all button to active again
         {  item.SetActive(true); }
 
         ResetAllMachines();
