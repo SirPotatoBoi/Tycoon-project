@@ -27,5 +27,7 @@ public class DropperScript : MonoBehaviour
         { cubeValue.SetValue(dropperLevel * 5); }
         else
             Debug.Log("CUBE: MISSING SCRIPT");
+
+        AudioManager.Instance?.PlayDropperSound();
     }
 }

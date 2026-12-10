@@ -47,6 +47,7 @@ public class ButtonScript : MonoBehaviour
                 wallet.RemoveMoney(AdjustedCost());
                 gameObject.SetActive(false);
                 phaseProgressTracker.CounterUp();
+                AudioManager.Instance?.PlayButtonSound();
                 
                 if (!isStarterButton)
                     wallet.ButtonBought();

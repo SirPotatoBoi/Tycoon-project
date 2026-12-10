@@ -1,20 +1,19 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerWallet : MonoBehaviour
 {
     public long money { get; private set; }
     public int rebirthLevel { get; private set; }
-    public bool hasInfMoney = false;
-
     public int buttonsBought { get; private set; }
+
+    public Key devKey = Key.Q;
 
     private void Update()
     {
-        if (hasInfMoney)
-        {
-            money = 999999;
-        }
+        if (Keyboard.current[devKey].wasPressedThisFrame)
+            money = 9999999;
     }
 
     public void ButtonBought()

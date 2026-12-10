@@ -11095,13 +11095,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   machine: {fileID: 0}
-  cost: 30
+  machineLevel: 0
+  baseCost: 20
   wallet: {fileID: 0}
   nextPhase: {fileID: 0}
   phaseProgressTracker: {fileID: 0}
   materials:
   - {fileID: 2100000, guid: 5709527999c765b49897dd8aa7845b24, type: 2}
   - {fileID: 2100000, guid: f0a69e40cd64370459953c6f79c471c1, type: 2}
+  isStarterButton: 0
 --- !u!64 &2598885463638962670
 MeshCollider:
   m_ObjectHideFlags: 0

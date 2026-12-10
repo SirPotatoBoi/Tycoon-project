@@ -1,16 +1,38 @@
-
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
+    public static AudioManager Instance { get; private set; }
+
     public float MasterVolume { get; private set; }
     public float MusicVolume { get; private set; }
     public float SfxVolume { get; private set; }
 
     [Header("Music Sources")]
     public AudioSource backgroundMusic;
-    public AudioSource buttonBought;
+    public AudioSource buttonSound;
+    public AudioSource dropperSound;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        MasterVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        MusicVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        SfxVolume = PlayerPrefs.GetFloat("SfxVolume", 1f);
+
+        ApplyMasterVolume();
+        ApplyMusicVolume();
+        ApplySfxVolume();
+    }
 
     public void SetMasterVolume(float volume)
     {
@@ -49,8 +71,16 @@ public class AudioManager : MonoBehaviour
 
         ApplySfxVolume();
     }
+
+
     public void ApplySfxVolume()
     {
-        buttonBought.volume = SfxVolume;
+        buttonSound.volume = SfxVolume;
+        dropperSound.volume = SfxVolume;
     }
+
+    public void PlayButtonSound()
+    { buttonSound.PlayOneShot(buttonSound.clip); }
+    public void PlayDropperSound()
+    { dropperSound.PlayOneShot(dropperSound.clip);}
 }
