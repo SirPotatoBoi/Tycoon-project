@@ -1,4 +1,6 @@
 using System.Reflection.Metadata.Ecma335;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DropperScript : MonoBehaviour
@@ -7,8 +9,34 @@ public class DropperScript : MonoBehaviour
     public GameObject cube;
     public Transform cubeSpawnPoint;
 
+    [Header("Upgrade Visuals")]
+    public MeshRenderer[] machineParts;
+    public Material upgradedMaterial;
+    private int upgradeIndex = 0;
+
     private float dropInterval = 5.0f;
     private float timer = 0.0f;
+    private bool bought = false;
+
+    private TMP_Text machineLevelLabel { get; set; }
+    private TMP_Text machineStatsLabel { get; set; }
+
+    private void Awake()
+    {
+        RefreshLabels();
+    }
+
+    private void RefreshLabels()
+    {
+        TMP_Text[] texts = GetComponentsInChildren<TMP_Text>(true);
+        foreach (TMP_Text tmp in texts)
+        {
+            if (tmp.name == "MachineLvlLabel")
+                machineLevelLabel = tmp;
+            else if (tmp.name == "MachineStatsLabel")
+                machineStatsLabel = tmp;
+        }
+    }
 
     void Update()
     {
@@ -19,6 +47,9 @@ public class DropperScript : MonoBehaviour
             timer -= dropInterval; // or timer = 0.0f;
             DropItem();
         }
+
+        machineLevelLabel.text = $"Dropper Lvl {dropperLevel}";
+        machineStatsLabel.text = $"Value: ${dropperLevel * 5}\n Speed: {dropInterval:f1}";
     }
 
     void DropItem()
@@ -37,6 +68,15 @@ public class DropperScript : MonoBehaviour
     {
         dropperLevel++;
         dropInterval /= 1.25f;
+
+        if (!bought)
+            { bought = true; return; }
+
+        machineParts[upgradeIndex].material = upgradedMaterial;
+        upgradeIndex++;
+
+        if (upgradeIndex == 5)
+            cube.GetComponent<MeshRenderer>().material = upgradedMaterial;
     }
 
     public void ResetLevel()
