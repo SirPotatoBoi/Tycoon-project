@@ -51,9 +51,9 @@ public class UIManager : MonoBehaviour
             sensitivitySlider.maxValue = maxSensitivity;
             sensitivitySlider.SetValueWithoutNotify(defaultSensitivity);
 
-            masterVolSlider.value = PlayerPrefs.GetFloat("MasterVolume");
-            musicVolSlider.value = PlayerPrefs.GetFloat("MusicVolume");
-            sfxVolSlider.value  = PlayerPrefs.GetFloat("SfxVolume");
+            masterVolSlider.value = PlayerPrefs.GetFloat("MasterVolume", 50f);
+            musicVolSlider.value = PlayerPrefs.GetFloat("MusicVolume", 25f);
+            sfxVolSlider.value  = PlayerPrefs.GetFloat("SfxVolume", 25f);
         }
         else
             Debug.Log("UIMANAGER: MISSING SLIDER");
