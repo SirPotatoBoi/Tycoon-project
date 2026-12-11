@@ -1,8 +1,12 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class RespawnTrigger : MonoBehaviour
 {
-    public Vector3 respawnPoint = new Vector3(0f, 20f, 0f);
+    public Vector3 respawnPoint { get; private set; } = new Vector3(15f, 0f, -15f);
+    private GameObject player;
+    public Key respawnKey = Key.R;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -10,5 +14,16 @@ public class RespawnTrigger : MonoBehaviour
             other.transform.parent.position = respawnPoint;
         else
             Destroy(other.gameObject);
+    }
+
+    void Start()
+    {
+        player = FindAnyObjectByType<PlayerMovement>().gameObject;
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current[respawnKey].isPressed)
+            player.transform.position = respawnPoint;
     }
 }

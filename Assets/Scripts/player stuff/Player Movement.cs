@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     public Key jumpKey = Key.Space;
     public Key sprintKey = Key.LeftShift;
 
+
     [Header("GroundCheck")]
     public Transform groundCheck;
     public float groundDistance = 0.4f;
@@ -75,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
         verticalInput = (Keyboard.current.wKey.isPressed ? 1f : 0f) - (Keyboard.current.sKey.isPressed ? 1f : 0f);
 
         // when to sprint
-        if (Keyboard.current.leftShiftKey.isPressed)
+        if (Keyboard.current[sprintKey].isPressed)
         {
             targetFOV = 90f;
             moveSpeed = runSpeed;
@@ -89,7 +90,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // when to jump
-        if (Keyboard.current.spaceKey.isPressed && readyToJump && grounded) 
+        if (Keyboard.current[jumpKey].isPressed && readyToJump && grounded) 
         {
             readyToJump = false;
             Jump();

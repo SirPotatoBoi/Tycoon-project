@@ -26,8 +26,16 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         MasterVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
-        MusicVolume = PlayerPrefs.GetFloat("MusicVolume", 0.3f);
-        SfxVolume = PlayerPrefs.GetFloat("SfxVolume", 0.26f);
+        MusicVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        SfxVolume = PlayerPrefs.GetFloat("SfxVolume", 1f);
+
+        if (!PlayerPrefs.HasKey("MasterVolume"))
+        {
+            PlayerPrefs.SetFloat("MasterVolume", 1f);
+            PlayerPrefs.SetFloat("MusicVolume", 0.3f);
+            PlayerPrefs.SetFloat("SfxVolume", 0.26f);
+            PlayerPrefs.Save();
+        }
 
         ApplyMasterVolume();
         ApplyMusicVolume();

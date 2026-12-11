@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +13,7 @@ public class UIManager : MonoBehaviour
     [Header("HUD Elements")]
     public TMP_Text moneyTrackerLabel;
     public TMP_Text rebirthTrackerLabel;
+    public TMP_Text boostTrackerLabel;
 
     [Header("Sensitivity Settings")]
     public Slider sensitivitySlider;
@@ -59,6 +61,7 @@ public class UIManager : MonoBehaviour
             Debug.Log("UIMANAGER: MISSING SLIDER");
 
         ApplySensitivity();
+        boostTrackerLabel.text = "";
     }
 
     void Update()
@@ -126,5 +129,16 @@ public class UIManager : MonoBehaviour
         masterVolPercentage.text = $"{masterVolSlider.value * 100:f0}%";
         musicVolPercentage.text = $"{musicVolSlider.value * 100:f0}%";
         sfxVolPercentage.text = $"{sfxVolSlider.value * 100:f0}%";
+
+        if (wallet.moneyBoostActive)
+        {
+            TimeSpan time = TimeSpan.FromSeconds(wallet.timer);
+            string formattedTime = time.ToString(@"m\:ss");
+
+            boostTrackerLabel.text = $"{wallet.moneyBoostMult}x Money - {formattedTime}";
+            boostTrackerLabel.color = Color.HSVToRGB(Mathf.Repeat(Time.time * 0.5f, 1f), 1f, 1f);
+        }
+        else
+            boostTrackerLabel.text = "";
     }
 }
