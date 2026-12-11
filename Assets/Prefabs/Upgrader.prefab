@@ -248,7 +248,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 147
+  m_VersionIndex: 174
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -435,6 +435,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: dfad1b3f06b20de4da70dd52d6172209, type: 2}
   - {fileID: 2100000, guid: 666ee95a1386f5344a853056c47bd774, type: 2}
   - {fileID: 2100000, guid: 0197dedb6fab02d40af884e091dcb498, type: 2}
+  - {fileID: 2100000, guid: 972bd9d127ec96c46a22c011941e8ea4, type: 2}
 --- !u!1 &852822041017630906
 GameObject:
   m_ObjectHideFlags: 0
@@ -1034,7 +1035,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 114
+  m_VersionIndex: 141
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1760,7 +1761,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 303
+  m_VersionIndex: 330
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []

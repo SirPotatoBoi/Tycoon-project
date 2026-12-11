@@ -97,4 +97,12 @@ Think of anything extra i could add with the remaining time
 
 Other than that the game itself is complete, the economy still needs some balancing tho
 
-Time Worked: 3hrs
+Finished the upgrader visuals, couldnt get the right glow effect i wanted on it tho,f or some reason the way i made it ignores immisions, not sure why
+Got it working, it was cuz i actually had 2 cameras and one of them didnt have post processing enabled, looks pretty nice now
+
+Im pretty happy with what ive got thus far, i do wanna try to add more stuff later on, keep this as a side project
+
+Was having a bit of fun messing around with emissiveness so now maxxed upgraders give cubes a glowing effect, if the cubes are golden they gain a golden glow effect, and if they arent then they gain a white glow effect
+
+Time Worked: 6hrs
+Total Time worked this week (since its due tmrw and im not sure if ill have any more time to add stuff before submission): 20hrs

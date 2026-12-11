@@ -11095,11 +11095,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   machine: {fileID: 0}
-  machineLevel: 0
   baseCost: 20
-  wallet: {fileID: 0}
+  machineType: 0
   nextPhase: {fileID: 0}
-  phaseProgressTracker: {fileID: 0}
   materials:
   - {fileID: 2100000, guid: 5709527999c765b49897dd8aa7845b24, type: 2}
   - {fileID: 2100000, guid: f0a69e40cd64370459953c6f79c471c1, type: 2}
@@ -11218,12 +11216,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.3
+  m_fontSize: 0.5
   m_fontSizeBase: 0.3
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 0.1
+  m_fontSizeMax: 0.5
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512

@@ -4,10 +4,11 @@ using UnityEngine;
 public class RebirthButton : MonoBehaviour
 {
     [Header("Rebirth Info")]
-    public int baseCost;
+    public long baseCost;
 
     [Header("Refferences")]
     public PlayerWallet wallet;
+    public TMP_Text costLabel;
 
     [Header("Rebirth stuff")]
     public GameObject[] upgraders;
@@ -31,6 +32,9 @@ public class RebirthButton : MonoBehaviour
             {
                 ClearCubes();
                 Rebirth();
+                
+                if (!wallet.hasInfMoney)
+                    wallet.SetMoney(0);
             }
         }
     }
@@ -55,12 +59,8 @@ public class RebirthButton : MonoBehaviour
         ResetAllMachines();
         wallet.addRebirth();
         starterButton.isStarterButton = true;
-        wallet.SetMoney(0);
         wallet.ResetTotal();
         wallet.ResetButtons();
-
-        Debug.Log($"Buttons Bought: {wallet.buttonsBought}");
-        Debug.Log($"Total Buttons Bought: {wallet.totalButtonsBought}");
     }
 
     private void ClearCubes()
@@ -83,15 +83,24 @@ public class RebirthButton : MonoBehaviour
         { item?.GetComponent<ButtonScript>().ResetButtons(); }
     }
 
+    private long AdjustCost()
+    {
+        long temp = baseCost * ((wallet.rebirthLevel + 2) / 2);
+        return temp <= 0 ? baseCost : temp;
+    }
+
     private void Awake()
-    { targetRenderer = GetComponentInChildren<MeshRenderer>(); }
+    {
+        targetRenderer = GetComponentInChildren<MeshRenderer>();
+    }
 
     private void Update()
     {
         if (targetRenderer == null || materials == null || materials.Length < 2)
             return;
 
-        canBuy = (wallet.money >= baseCost); //adjust later
+        costLabel.text = AdjustCost().ToString("$#,##0");
+        canBuy = (wallet.money >= AdjustCost());
         targetRenderer.material = canBuy ? materials[1] : materials[0];
     }
 }

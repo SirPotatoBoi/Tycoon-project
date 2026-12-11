@@ -216,9 +216,9 @@ public class ButtonScript : MonoBehaviour
         }
 
         if (!bought)
-            costText.text = $"${AdjustedCost()}";
+            costText.text = AdjustedCost().ToString("$#,##0");
         else
-            costText.text = $"${AdjustedUpgradeCost()}";
+            costText.text = AdjustedUpgradeCost().ToString("$#,##0");
 
         if (objectText != null)
         {
