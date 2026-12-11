@@ -44,7 +44,7 @@ public class ButtonScript : MonoBehaviour
         phaseProgressTracker = nextPhase.GetComponent<PhaseButtonCounter>();
     }
 
-    private int AdjustedUpgradeCost()
+    private long AdjustedUpgradeCost()
     {
         if (isStarterButton)
             return 0;
@@ -69,10 +69,10 @@ public class ButtonScript : MonoBehaviour
                 break;
         }
 
-        int boughtMult = Mathf.Max(0, wallet.totalButtonsBought) + 1;
-        int phaseMult = Mathf.Max(1, phaseProgressTracker.phaseNumber);
-        int machineLevelMult = (Mathf.Max(0, currentLevel) * 2);
-        int rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
+        long boughtMult = Mathf.Max(0, wallet.totalButtonsBought) + 1;
+        long phaseMult = Mathf.Max(1, phaseProgressTracker.phaseNumber);
+        long machineLevelMult = (Mathf.Max(0, currentLevel) * 2);
+        long rebirthCostMult = 1 + (Mathf.Max(0, wallet.rebirthLevel) / 2);
 
         return baseCost * boughtMult * phaseMult * machineLevelMult * rebirthCostMult;
     }
@@ -166,12 +166,12 @@ public class ButtonScript : MonoBehaviour
                         case MachineType.Upgrader:
                             if (upgrader.upgraderLevel < 3)
                             {
-                                wallet.RemoveMoney(AdjustedCost());
+                                wallet.RemoveMoney(AdjustedUpgradeCost());
                                 upgrader.Upgrade();
                             }
                             else
                             {
-                                wallet.RemoveMoney(AdjustedCost());
+                                wallet.RemoveMoney(AdjustedUpgradeCost());
                                 upgrader.Upgrade();
                                 gameObject.SetActive(false);
                             }

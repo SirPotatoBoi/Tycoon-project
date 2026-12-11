@@ -104,5 +104,7 @@ Im pretty happy with what ive got thus far, i do wanna try to add more stuff lat
 
 Was having a bit of fun messing around with emissiveness so now maxxed upgraders give cubes a glowing effect, if the cubes are golden they gain a golden glow effect, and if they arent then they gain a white glow effect
 
-Time Worked: 6hrs
+Fixed an issue where upgraders didnt remove the correct adjustedCost method, its always a goddamn typo isnt it, i spent like an hour trying to figure out why it wasnt working and it was all caused by a single damn typo
+
+Time Worked: 7hrs
 Total Time worked this week (since its due tmrw and im not sure if ill have any more time to add stuff before submission): 20hrs

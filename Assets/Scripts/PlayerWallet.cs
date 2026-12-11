@@ -25,9 +25,9 @@ public class PlayerWallet : MonoBehaviour
     public void ResetButtons()
     {  buttonsBought = 0; }
 
-    public void AddMoney(int amount)
+    public void AddMoney(long amount)
     { money += amount; }
-    public void RemoveMoney(int amount)
+    public void RemoveMoney(long amount)
     { money -= amount; }
     public void SetMoney(long amount)
     { money  = amount; }
