@@ -118,7 +118,7 @@ public class UIManager : MonoBehaviour
 
     public void UpdateTrackers()
     {
-        moneyTrackerLabel.text = $"${wallet.money}";
+        moneyTrackerLabel.text = $"${(wallet.hasInfMoney? "INFINITE" : wallet.money)}";
         rebirthTrackerLabel.text = $"Rebirth {wallet.rebirthLevel}\n Current boost: x{wallet.rebirthLevel+1}";
         
         sensitvityPercentageLabel.text = $"{sensitivitySlider.value:f2}"; //f2 >> 2 decimal places

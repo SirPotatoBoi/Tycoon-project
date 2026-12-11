@@ -11,10 +11,13 @@ public class PlayerWallet : MonoBehaviour
 
     public Key devKey = Key.Q;
 
+    private long legitMoney;
+    public bool hasInfMoney { get; private set; } = false;
+
     private void Update()
     {
         if (Keyboard.current[devKey].wasPressedThisFrame)
-            money = 9999999;
+            InfMoney(hasInfMoney);
     }
 
     public void ButtonBought()
@@ -26,7 +29,7 @@ public class PlayerWallet : MonoBehaviour
     { money += amount; }
     public void RemoveMoney(int amount)
     { money -= amount; }
-    public void SetMoney(int amount)
+    public void SetMoney(long amount)
     { money  = amount; }
 
     public void addRebirth()
@@ -36,4 +39,19 @@ public class PlayerWallet : MonoBehaviour
     {  totalButtonsBought++; }
     public void ResetTotal()
     {  totalButtonsBought = 0; }
+
+    private void InfMoney(bool hasInfMoney)
+    {
+        if (!hasInfMoney)
+        {
+            legitMoney = money;
+            this.hasInfMoney = true;
+            SetMoney(999999999);
+        }
+        else
+        {
+            this.hasInfMoney = false;
+            SetMoney(legitMoney);
+        }
+    }
 }
