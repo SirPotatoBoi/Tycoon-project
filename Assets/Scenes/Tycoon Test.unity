@@ -39944,8 +39944,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1829949986}
     - target: {fileID: 8782757299107123302, guid: 5bb1c0f864184a746845cafae2d2b94e, type: 3}
+      propertyPath: m_margin.w
+      value: 29.28418
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782757299107123302, guid: 5bb1c0f864184a746845cafae2d2b94e, type: 3}
       propertyPath: m_margin.y
-      value: 27.334122
+      value: 1.0154266
       objectReference: {fileID: 0}
     - target: {fileID: 8782757299107123302, guid: 5bb1c0f864184a746845cafae2d2b94e, type: 3}
       propertyPath: m_colorMode
