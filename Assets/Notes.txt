@@ -111,3 +111,9 @@ Time Worked: 7hrs
 ---------------------------------------------------------[ Dec 11 ]---------------------------------------------------------
 Forgot to take down notes again, but I finished the obby islands, it was a goddamn pain setting up the reward buttons but atleast they are nicely expandable now
 couldnt get one of the obstacles to work as intended so i slowed it down so you dont just fall directly off
+
+Started working on some interactive stuff, started with a tv, plan to wanna make a radio that lets you change the background music
+
+Tv works nicely, made interaction system aswell which i like, its def overcomplicated, theres 100% better ways to do it but it works-ish
+
+Time Worked: 2-3hrs i think?

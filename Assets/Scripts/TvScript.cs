@@ -1,26 +1,39 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 using UnityEngine.Video;
 
 public class TvScript : MonoBehaviour
 {
-    public VideoClip[] video;
+    public VideoClip[] videos;
+    public VideoClip[] trollVideos;
+    public int probabilityOfTrollVideo = 25;
+    private AudioManager audioManager;
     private VideoPlayer tvOutput;
-    private bool isOn;
-    private bool canInteract;
+    private bool trollVideoActive;
+    public bool isOn { get; private set; }
+    public bool canInteract { get; private set; }
+    private int currentTrollNumber;
     private int currentChannelNumber;
 
     private void Start()
     { 
         tvOutput = GetComponentInChildren<VideoPlayer>();
+        tvOutput.clip = videos[0];
         tvOutput.gameObject.SetActive(false);
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
 
     private void Update()
     {
-        if (isOn)
-        { tvOutput.clip = video[currentChannelNumber]; }
+        if (isOn && trollVideoActive)
+        {
+            tvOutput.clip = trollVideos[currentTrollNumber];
+        }
+
+        else if (isOn)
+        { 
+            tvOutput.clip = videos[currentChannelNumber];
+        }
 
         if (canInteract && Keyboard.current.fKey.wasPressedThisFrame)
         { TurnTvOnOff(); }
@@ -47,14 +60,21 @@ public class TvScript : MonoBehaviour
 
     private void NextChannel()
     {
-        Debug.Log("NextChannel called");
-
-        currentChannelNumber++;
-
-        if (currentChannelNumber >= video.Length)
+        if (currentChannelNumber < videos.Length - 1)
         {
-            currentChannelNumber = 0;
+            if (Random.Range(0, 100) < probabilityOfTrollVideo)
+            {
+                trollVideoActive = true;
+                currentTrollNumber = Random.Range(0, trollVideos.Length);
+            }
+            else
+            {
+                trollVideoActive = false;
+                currentChannelNumber++;
+            }
         }
+        else
+            currentChannelNumber = 1;
         
         tvOutput.Play();
     }
@@ -62,15 +82,14 @@ public class TvScript : MonoBehaviour
     private void TurnTvOnOff()
     {
         if (isOn)
-        { 
+        {
             tvOutput.gameObject.SetActive(false);
-            tvOutput.Stop();
             isOn = false;
         }
         else
         {
+            currentChannelNumber = 0;
             tvOutput.gameObject.SetActive(true);
-            tvOutput.Play();
             isOn = true;
         }
     }

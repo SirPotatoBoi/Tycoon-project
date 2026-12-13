@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Video;
 
 public class AudioManager : MonoBehaviour
 {
@@ -14,8 +15,13 @@ public class AudioManager : MonoBehaviour
     public AudioSource buttonSound;
     public AudioSource dropperSound;
 
+    [Header("Video Sources")]
+    private VideoPlayer tvAudio;
+
     private void Awake()
     {
+        tvAudio = FindAnyObjectByType<VideoPlayer>();
+
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -79,12 +85,11 @@ public class AudioManager : MonoBehaviour
 
         ApplySfxVolume();
     }
-
-
     public void ApplySfxVolume()
     {
         buttonSound.volume = SfxVolume;
         dropperSound.volume = SfxVolume;
+        tvAudio.SetDirectAudioVolume(0, SfxVolume);
     }
 
     public void PlayButtonSound()

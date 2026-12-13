@@ -14,6 +14,8 @@ public class UIManager : MonoBehaviour
     public TMP_Text moneyTrackerLabel;
     public TMP_Text rebirthTrackerLabel;
     public TMP_Text boostTrackerLabel;
+    public GameObject InteractionPanel;
+    public TMP_Text interactionLabel;
 
     [Header("Sensitivity Settings")]
     public Slider sensitivitySlider;
@@ -36,8 +38,10 @@ public class UIManager : MonoBehaviour
     public Key pauseButton = Key.Escape;
 
     [Header("References")]
-    public PlayerWallet wallet;
-    public PlayerCamera cameraSensitivity;
+    private PlayerWallet wallet;
+    private PlayerCamera cameraSensitivity;
+    private TvScript tvInteraction;
+    private RadioScript radioInteraction;
 
     bool isPaused;
     float playerSensitivity { get; set; }
@@ -46,6 +50,12 @@ public class UIManager : MonoBehaviour
     {
         hudMenu.SetActive(true);
         pauseMenu.SetActive(false);
+        InteractionPanel.SetActive(false);
+
+        wallet = FindAnyObjectByType<PlayerWallet>();
+        cameraSensitivity = FindAnyObjectByType<PlayerCamera>();
+        tvInteraction = FindAnyObjectByType<TvScript>();
+        radioInteraction = FindAnyObjectByType<RadioScript>();
 
         if (sensitivitySlider != null && masterVolSlider != null && musicVolSlider != null && sfxVolSlider != null)
         {
@@ -140,5 +150,21 @@ public class UIManager : MonoBehaviour
         }
         else
             boostTrackerLabel.text = "";
+
+        if (tvInteraction.canInteract)
+        {
+            InteractionPanel.SetActive(true);
+            interactionLabel.text = tvInteraction.isOn ? $"[E] Next Channel \n[F] Turn Off" : $"[F] Turn On"; // is on // is off
+        }
+        else if (!tvInteraction.canInteract)
+        {
+            InteractionPanel.SetActive(false);
+        }
+
+        if (radioInteraction.canInteract)
+        {
+            InteractionPanel.SetActive(true);
+            interactionLabel.text = $"[R] Next Song\n {(radioInteraction.isPaused ? "[E] Unpause" : "[E] Pause")}\n [Q] Previous Song";
+        }
     }
 }
