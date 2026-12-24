@@ -7,7 +7,7 @@ public class TvScript : MonoBehaviour
     public VideoClip[] videos;
     public VideoClip[] trollVideos;
     public int probabilityOfTrollVideo = 25;
-    private AudioManager audioManager;
+    private RadioScript audio;
     private VideoPlayer tvOutput;
     private bool trollVideoActive;
     public bool isOn { get; private set; }
@@ -20,26 +20,22 @@ public class TvScript : MonoBehaviour
         tvOutput = GetComponentInChildren<VideoPlayer>();
         tvOutput.clip = videos[0];
         tvOutput.gameObject.SetActive(false);
-        audioManager = FindAnyObjectByType<AudioManager>();
+        audio = FindAnyObjectByType<RadioScript>();
     }
 
     private void Update()
     {
-        if (isOn && trollVideoActive)
-        {
-            tvOutput.clip = trollVideos[currentTrollNumber];
-        }
-
-        else if (isOn)
-        { 
-            tvOutput.clip = videos[currentChannelNumber];
-        }
-
         if (canInteract && Keyboard.current.fKey.wasPressedThisFrame)
         { TurnTvOnOff(); }
 
         if (isOn && canInteract && Keyboard.current.eKey.wasPressedThisFrame)
         { NextChannel(); }
+
+        if (isOn && trollVideoActive)
+        { tvOutput.clip = trollVideos[currentTrollNumber]; }
+
+        else if (isOn)
+        { tvOutput.clip = videos[currentChannelNumber]; }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -83,14 +79,16 @@ public class TvScript : MonoBehaviour
     {
         if (isOn)
         {
+            currentChannelNumber = 0;
             tvOutput.gameObject.SetActive(false);
             isOn = false;
+            audio.UnPauseSong();
         }
         else
         {
-            currentChannelNumber = 0;
             tvOutput.gameObject.SetActive(true);
             isOn = true;
+            audio.PauseSong();
         }
     }
 

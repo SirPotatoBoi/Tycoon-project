@@ -14,6 +14,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text moneyTrackerLabel;
     public TMP_Text rebirthTrackerLabel;
     public TMP_Text boostTrackerLabel;
+    public TMP_Text songInformationLabel;
     public GameObject InteractionPanel;
     public TMP_Text interactionLabel;
 
@@ -166,5 +167,13 @@ public class UIManager : MonoBehaviour
             InteractionPanel.SetActive(true);
             interactionLabel.text = $"[R] Next Song\n {(radioInteraction.isPaused ? "[E] Unpause" : "[E] Pause")}\n [Q] Previous Song";
         }
+
+        if (radioInteraction.wasUsed)
+        {
+            songInformationLabel.text = radioInteraction.ToString();
+            songInformationLabel.color = Color.HSVToRGB(Mathf.Repeat(Time.time * 0.5f, 1f), 1f, 1f);
+        }
+        else
+            songInformationLabel.text = "";
     }
 }
